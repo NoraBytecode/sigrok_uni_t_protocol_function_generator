@@ -61,7 +61,7 @@ This command is used to automatically set the control parameter of the instrumen
 can make the best display effect for the input waveform.
 
 Command format:
-:SYSTem:LOCK {{1 | ON} | {0 | OFF}}
+:SYSTem:LOCK {1 | 0}
 :SYSTem:LOCK?
 
 Functional description:
@@ -142,7 +142,7 @@ Functional description:
 Empty all the saved waveforms and data settings.
 
 Command format:
-:SYSTem:CYMOmeter {1 | ON} | {0 | OFF}
+:SYSTem:CYMOmeter {1 | 0}
 :SYSTem:CYMOmeter?
 
 Functional description:
@@ -258,6 +258,9 @@ Query returns 50.
 Command format:
 :SYSTem:VERSion?
 
+Functional description:
+This command is used to get the current firmware version.
+
 Return format:
 Query returns version information, which are 128 bytes character string.
 HW is hardware version number, SW is software version number, PD is created date, ICV is protocol version
@@ -342,7 +345,7 @@ Set IP address to 192.168.1.10.
 Query returns 192.168.1.10.
 
 Command format:
-:SYSTem:COMMunicate:LAN:DHCP {{1 | ON} | {0 | OFF}}
+:SYSTem:COMMunicate:LAN:DHCP {1 | 0}
 :SYSTem:COMMunicate:LAN:DHCP?
 
 Functional description:
@@ -362,6 +365,9 @@ Query returns 1.
 
 Command format:
 :SYSTem:COMMunicate:LAN:MAC?
+
+Functional description:
+This command is used to get the MAC physical address.
 
 Return format:
 Query returns MAC physical address.
@@ -449,7 +455,7 @@ The active channel keeps the automatic setting of the current status.
 Query returns KEEP.
 
 Command format:
-:CHANnel<n>:BWLimit {{1|ON}|{0|OFF}}
+:CHANnel<n>:BWLimit {1|0}
 :CHANnel<n>:BWLimit?
 
 Functional description:
@@ -492,7 +498,7 @@ Set the coupling mode of channel 1 to DC.
 Query returns DC.
 
 Command format:
-:CHANnel<n>:DISPlay { {1|ON} | {0|OFF} }
+:CHANnel<n>:DISPlay { 1 | 0 }
 :CHANnel<n>:DISPlay?
 
 Functional description:
@@ -513,7 +519,7 @@ MSO/UPO2000 Series
 Query returns 1, it represents the channel 1 is turned on.
 
 Command format:
-:CHANnel<n>:INVert { {1|ON} | {0|OFF} }
+:CHANnel<n>:INVert { 1 | 0 }
 :CHANnel<n>:INVert?
 
 Functional description:
@@ -626,7 +632,7 @@ Set the unit of channel 1 to VOLTs.
 Query returns VOLTs.
 
 Command format:
-:CHANnel<n>:VERNier { {1|ON} | {0|OFF} }
+:CHANnel<n>:VERNier { 1 | 0 }
 :CHANnel<n>:VERNier?
 
 Functional description:
@@ -774,7 +780,7 @@ Set the offset of WINDow to 2 s/div.
 Query returns 2.000e000.
 
 Command format:
-:TIMebase:INDPendent { {1|ON} | {0|OFF} }
+:TIMebase:INDPendent { 1 | 0 }
 :TIMebase:INDPendent?
 
 Functional description:
@@ -800,10 +806,9 @@ Functional description:
 This command is used to set trigger holdoff time, which can set the range to 100ns~10s.
 
 Return format:
+Query returns the value of trigger holdoff time in scientific notation, unit is s.
 
 For example:
-
-Query returns the value of trigger holdoff time in scientific notation, unit is s.
 :TIM:HOLD 1s
 
 Set trigger holdoff time to 1s.
@@ -2498,7 +2503,7 @@ RECord Command
 This command is used to set recording waveform function of the oscilloscope.
 
 Command format:
-:RECord:ENABle { {1|ON} | {0|OFF} }
+:RECord:ENABle { 1 | 0 }
 :RECord:ENABle?
 
 Functional description:
@@ -2516,7 +2521,7 @@ Turn on recording waveform function.
 Query returns 1, it represents recording waveform function is turned on.
 
 Command format:
-:RECord:STARt { {1|ON} | {0|OFF} }
+:RECord:STARt { 1 | 0 }
 :RECord:STARt?
 
 Functional description:
@@ -2534,7 +2539,7 @@ Start to recording waveform.
 Query returns 1, it represents the recording waveform is started.
 
 Command format:
-:RECord:FAST { {1|ON} | {0|OFF} }
+:RECord:FAST { 1 | 0 }
 :RECord:FAST?
 
 Functional description:
@@ -2571,7 +2576,7 @@ Set play delay time of recording waveform to 200ns.
 Query returns 2.000e-004.
 
 Command format:
-:RECord:PLAY { {1|ON} | {0|OFF} }
+:RECord:PLAY { 1 | 0 }
 :RECord:PLAY?
 
 Functional description:
@@ -2650,7 +2655,7 @@ DVM Command
 This command is used to set the function of digital voltage meter.
 
 Command format:
-:DVM:ENABle { {1|ON} | {0|OFF} }
+:DVM:ENABle { 1 | 0 }
 :DVM:ENABle?
 
 Functional description:
@@ -2882,7 +2887,7 @@ Set the persistence time to 50ms.
 Query returns 50ms.
 
 Command format:
-:DISPlay:COLOR { {1|ON} | {0|OFF} }
+:DISPlay:COLOR { 1 | 0 }
 :DISPlay:COLOR?
 
 Functional description:
@@ -2901,7 +2906,7 @@ Turn on color display.
 Query returns 1, it represents color display is turned on.
 
 Command format:
-:DISPlay:COLOR:INVERt { {1|ON} | {0|OFF} }
+:DISPlay:COLOR:INVERt { 1 | 0 }
 :DISPlay:COLOR:INVERt?
 
 Functional description:
@@ -3292,670 +3297,6 @@ For example:
 Query returns 128.
 
 Command format:
-:AWG:CHANnel<n>:OUTPut
-
-{{1 | ON} | {0 | OFF}}
-
-:AWG:CHANnel<n>:OUTPut?
-Functional description:
-This command is used to turn on/off the specified channel output.
-<n>: channel number, n takes value as 1 or 2.
-
-Return format:
-Query returns the output status of the specified channel. 0 represents OFF, 1 represents ON.
-
-For example:
-:AWG:CHANnel1:OUTPut ON
-
-Turn on channel 1 output.
-
-:AWG:CHANnel1:OUTPut?
-
-Query returns 1.
-
-Command format:
-:AWG:CHANnel<n>:LOAD
-
-<resistance>
-
-:AWG:CHANnel<n>:LOAD?
-Functional description:
-This command is used to set the specified channel output load.
-<resistance> represents load resistance value, unit is Ohm.
-<n>: channel number, n takes value as 1 or 2.
-Note: Resistance value take from 1~10000 and 10000 is relative to high resistance.
-
-Return format:
-Query returns the load resistance value of the specified channel in scientific notation.
-
-For example:
-:AWG:CHANnel1:LOAD 50
-
-Set channel 1 output load is 50 Ohm.
-
-:AWG:CHANnel1:LOAD?
-
-Query returns 50e+0.
-
-Command format:
-:AWG:CHANnel<n>:LIMit:ENABle
-
-{{1 | ON} | {0 | OFF}}
-
-:AWG:CHANnel<n>:LIMit:ENABle?
-Functional description:
-This command is used to turn on/off the amplitude limit of the specified channel.
-<n>: channel number, n takes value as 1 or 2.
-
-Return format:
-Query returns the amplitude limit of the specified channel.
-
-For example:
-:AWG:CHANnel1:LIMit:ENABle ON
-
-Tutn on the amplitude limit of channel 1.
-
-:AWG:CHANnel1:LIMit:ENABle?
-
-Query returns 1.
-
-Command format:
-:AWG:CHANnel<n>:LIMit:LOWer
-
-<voltage>
-
-:AWG:CHANnel<n>:LIMit:LOWer?
-Functional description:
-This command is used to set the amplitude lower limit of the specified channel.
-<voltage> represents voltahe, unit is assigned by the current channel.
-<n>: channel number, n takes value as 1 or 2.
-
-Return format:
-Query returns the amplitude lower limit of the specified channel in scientific notation.
-
-For example:
-:AWG:CHANnel1:LIMit:LOWer 2
-
-Set the amplitude lower limit of channel 1 to 2 V.
-
-:AWG:CHANnel1:LIMit:LOWer?
-
-Query returns 2e+0.
-
-Command format:
-:AWG:CHANnel<n>:LIMit:UPPer
-
-<voltage>
-
-:AWG:CHANnel<n>:LIMit:UPPer?
-Functional description:
-This command is used to set the amplitude upper limit of the specified channel.
-<voltage> represents voltahe, unit is assigned by the current channel.
-<n>: channel number, n takes value as 1 or 2.
-
-Return format:
-Query returns the amplitude upper limit of the specified channel in scientific notation.
-
-For example:
-:AWG:CHANnel1:LIMit:UPPer 2
-
-Set the amplitude upper limit of channel 1 to 2 V.
-
-:AWG:CHANnel1:LIMit:UPPer?
-
-Query returns 2e+0.
-
-Command format:
-:AWG:CHANnel<n>:AMPLitude:UNIT {VPP | VRMS | DBM}
-:AWG:CHANnel<n>:AMPLitude:UNIT?
-
-Functional description:
-This command is used to set output amplitude unit of the specified channel.
-<n>: channel number, n takes value as 1 or 2.
-
-Return format:
-Query returns output amplitude unit of the specified channel
-
-For example:
-:AWG:CHANnel1:AMPLitude:UNIT VPP
-Set output amplitude unit of channel 1 to VVP.
-:AWG:CHANnel1:AMPLitude:UNIT?
-
-Query returns VPP.
-
-Command format:
-:AWG:CHANnel<n>:MODe {BASE | MODulate}
-:AWG:CHANnel<n>:MODe?
-
-Functional description:
-This command is used to set the signal type of the specified channel. BASE represents fundamental wave
-mode. MODulate represents modulating mode.
-<n>: channel number, n takes value as 1 or 2.
-
-Return format:
-Query returns the signal type of the specified channel.
-
-For example:
-:AWG:CHANnel1:MODe BASE
-Set channel 1 signal output in fundamental wave mode.
-:AWG:CHANnel1:MODe?
-
-Query returns BASE.
-
-Command format:
-:AWG:CHANnel<n>:BASE:WAVe
-
-{ SINe | SQUare | PULSe | RAMP | ARB | NOISe | DC }
-
-:AWG:CHANnel<n>:BASE:WAVe?
-Functional description:
-This command is used to set the fundamental wave type of the specified channel, which is sinewave,
-square wave, pulse wave, triangle wave, arbritary wave, noise wave and DC.
-<n>: channel number, n takes value as 1 or 2.
-
-Return format:
-Query returns the fundamental wave type of the specified channel.
-
-For example:
-:AWG:CHANnel1:BASE:WAVe SINe
-Set the fundamental wave type of channel 1 to sibe wave.
-:AWG:CHANnel1:BASE:WAVe?
-
-Query returns SINe.
-
-Command format:
-:AWG:CHANnel<n>:BASE:FREQuency <freq>
-:AWG:CHANnel<n>:BASE:FREQuency?
-
-Functional description:
-This command is used to set output frequency of the specified channel.
-<freq> represents frequency value, unit is Hz. (1e-6s ~ the currently maximum allowed frequency)
-<n>: channel number, n takes value as 1 or 2.
-
-Return format:
-Query returns output frequency of the specified channel in scientific notation.
-
-For example:
-:AWG:CHANnel1:BASE:FREQuency 2000
-Set output frequency of channel 1 to 2 kHz.
-:AWG:CHANnel1:BASE:FREQuency?
-
-Query returns 2e+3.
-
-Command format:
-:AWG:CHANnel<n>:BASE:AMPLitude <amp>
-:AWG:CHANnel<n>:BASE:AMPLitude?
-
-Functional description:
-
-This command is used to set output amplitude of the specified channel.
-<amp> represents voltage, unit is assigned by the current channel. (1mVpp ~ maximum value of output
-under the current load)
-If the current unit is VPP, then the maximum value under the current load = the current load *20/(50+ the
-current load)
-<n>: channel number, n takes value as 1 or 2.
-Return format:
-Query returns output amplitude of the specified channel in scientific notation.
-
-For example:
-:AWG:CHANnel1:BASE:AMPLitude 2
-
-Set output amplitude of channel 1 to 2 V.
-
-:AWG:CHANnel1:BASE:AMPLitude?
-
-Query returns 2e+0.
-
-Command format:
-:AWG:CHANnel<n>:BASE:PERiod
-
-<period>
-
-:AWG:CHANnel<n>:BASE:PERiod?
-Functional description:
-This command is used to set output period of the specified channel.
-<period> represents period, unit is s.
-If it is sine wave, the range is the current allowed maximum time ~ 1e3s.
-<n>: channel number, n takes value as 1 or 2.
-
-Return format:
-Query returns the amplitude upper limit of the specified channel in scientific notation.
-
-For example:
-:AWG:CHANnel1:BASE:PERiod 0.002
-
-Set output period of channel 1 to 2ms.
-
-:AWG:CHANnel1:BASE:PERiod?
-
-Query returns 2e-3.
-
-Command format:
-:AWG:CHANnel<n>:BASE:PHASe
-
-<phase>
-
-:AWG:CHANnel<n>:BASE:PHAse?
-Functional description:
-This command is used to set output phase of the specified channel.
-<phase> represents phase, unit is degrees. The range is -360~360.
-<n>: channel number, n takes value as 1 or 2.
-
-Return format:
-Query returns output phase of the specified channel.
-
-For example:
-:AWG:CHANnel1:BASE:PHAse 20
-
-Set output phase of channel 1 to 20 degrees.
-
-:AWG:CHANnel1:BASE:PHAse?
-
-Query returns 20.
-
-Command format:
-:AWG:CHANnel<n>:BASE:OFFSet
-
-<voltage>
-
-:AWG:CHANnel<n>:BASE:OFFSet?
-Functional description:
-This command is used to set DC offset of the specified channel.
-<voltage> represents voltage, unit is V. The range is 0~ + or - the maximum DC under the current load.
-The maximum DC under the current load = the current load *10/(50+ the current load) - the current AC
-minimum value /2;
-AC minimum value is 2mVpp, take 0 in DC mode.
-<n>: channel number, n takes value as 1 or 2.
-
-Return format:
-Query returns DC offset of the specified channel in scientific notation.
-
-For example:
-:AWG:CHANnel1:BASE:OFFSet 2
-
-Set DC offset of channel 1 to 2 V.
-
-:AWG:CHANnel1:BASE:OFFSet?
-
-Query returns 2e+0.
-
-Command format:
-:AWG:CHANnel<n>:BASE:HIGH
-
-<voltage>
-
-:AWG:CHANnel<n>:BASE:HIGH?
-Functional description:
-This command is used to set output high value of the specified channel signal.
-<voltage> represents voltage, unit is assigned by the current channel.
-<n>: channel number, n takes value as 1 or 2.
-
-Return format:
-Query returns output high value of the specified channel signal in scientific notation.
-
-For example:
-:AWG:CHANnel1:BASE:HIGH 2
-
-Set output high value of channel 1 signal to 2 V.
-
-:AWG:CHANnel1:BASE:HIGH?
-
-Query returns 2e+0.
-
-Command format:
-:AWG:CHANnel<n>:BASE:LOW
-
-<voltage>
-
-:AWG:CHANnel<n>:BASE:LOW?
-Functional description:
-This command is used to set output low level of the specified channel signal.
-
-<voltage> represents voltage, unit is assigned by the current channel.
-<n>: channel number, n takes value as 1 or 2.
-Return format:
-Query returns output low level of the specified channel signal in scientific notation.
-
-For example:
-:AWG:CHANnel1:BASE:LOW 2
-
-Set output low value of channel 1 signal to 2 V.
-
-:AWG:CHANnel1:BASE:LOW?
-
-Query returns 2e+0.
-
-Command format:
-:AWG:CHANnel<n>:BASE:DUTY
-
-<duty>
-
-:AWG:CHANnel<n>:BASE:DUTY?
-Functional description:
-This command is used to set output duty cycle of the specified channel signal.
-<duty> represents duty cycle, unit is %. The range is 0~100.
-<n>: channel number, n takes value as 1 or 2.
-
-Return format:
-Query returns output duty cycle of the specified channel signal.
-
-For example:
-:AWG:CHANnel1:BASE:DUTY 20
-Set output duty cycle of channel 1 signal to 20%.
-:AWG:CHANnel1:BASE:DUTY?
-
-Query returns 20.
-
-Command format:
-:AWG:CHANnel<n>:RAMP:SYMMetry
-
-<symmetry>
-
-:AWG:CHANnel<n>:RAMP:SYMMetry?
-Functional description:
-This command is used to set output symmetry degree of the specified channel ramp signal.
-< symmetry > represents symmetry degree, unit is %. The range is 0~100.
-<n>: channel number, n takes value as 1 or 2.
-
-Return format:
-Query returns output symmetry degree of the specified ramp signal.
-
-For example:
-:AWG:CHANnel1:RAMP:SYMMetry 20
-Set symmetry degree of channel 1 ramp signal to 20%.
-:AWG:CHANnel1:RAMP:SYMMetry?
-
-Query returns 20.
-
-Command format:
-:AWG:CHANnel<n>:PULSe:RISe
-
-<width>
-
-:AWG:CHANnel<n>:PULSe:RISe?
-Functional description:
-This command is used to set output rising edge pulse width of the specified channel signal pulse wave.
-<width> represents pulse width, unit is s.
-<n>: channel number, n takes value as 1 or 2.
-
-Return format:
-Query returns output rising edge pulse width of the specified channel signal pulse wave in scietnfic
-notation.
-
-For example:
-:AWG:CHANnel1:PULSe:RISe 0.002
-
-Set rising edge pulse width of channel 1 to 2ms.
-
-:AWG:CHANnel1:PULSe:RISe?
-
-Query returns 2e-3.
-
-Command format:
-:AWG:CHANnel<n>:PULSe:FALL
-
-<width>
-
-:AWG:CHANnel<n>:PULSe:FALL?
-Functional description:
-This command is used to set output falling edge pulse width of the specified channel signal pulse wave.
-<width> represents pulse width, unit is s.
-<n>: channel number, n takes value as 1 or 2.
-
-Return format:
-Query returns output falling edge pulse width of the specified channel signal pulse wave in scientific
-notation.
-
-For example:
-:AWG:CHANnel1:PULSe:FALL 0.002
-Set falling edge pulse width of channel 1 to 2ms.
-:AWG:CHANnel1:PULSe:FALL?
-
-Query returns 2e-3.
-
-Command format:
-:AWG:CHANnel<n>:MODulate { AM | FM }
-:AWG:CHANnel<n>:MODulate?
-
-Functional description:
-This command is used to set modulating type of the specified channel, which is AM
-
-(modulating
-
-amplitude), FM (modulating frequency)
-<n>: channel number, n takes value as 1 or 2.
-Return format:
-Query returns modulating type of the specified channel.
-
-For example:
-:AWG:CHANnel1:MODulate AM
-
-Set modulating type of channel 1 to AM.
-
-:AWG:CHANnel1:MODulate?
-
-Query returns AM.
-Command format:
-:AWG:CHANnel<n>:MODulate:WAVe {SINe|SQUare|UPRamp|DNRamp|ARB|NOISe}
-:AWG:CHANnel<n>:MODulate:WAVe?
-
-Functional description:
-This command is used to set modulating carrier wave type of the specified channel signal, which is sine
-wave, square wave, upper-triangle, down-triangle, arbitrary wave and noise wave.
-<n>: channel number, n takes value as 1 or 2.
-
-Return format:
-Query returns modulating signal carrier wave type of the specified channel signal.
-
-For example:
-:AWG:CHANnel1:MODulate:WAVe SINe
-Set modulating carrier wave type of channel 1 signal to sine wave.
-:AWG:CHANnel1:MODulate:WAVe?
-
-Query returns SINe.
-
-Command format:
-:AWG:CHANnel<n>:MODulate:FREQuency <freq>
-:AWG:CHANnel<n>:MODulate:FREQuency?
-
-Functional description:
-This command is used to set modulating frequency of the specified channel signal.
-<freq> represents frequency, unit is Hz.
-<n>: channel number, n takes value as 1 or 2.
-
-Return format:
-Query returns modulating frequency of the specified channel signal in scientific notation.
-
-For example:
-:AWG:CHANnel1:MODulate:FREQuency 2000
-Set modulating frequency of channel 1 signal to 2 kHz.
-:AWG:CHANnel1:MODulate:FREQuency?
-
-Query returns 2e+3.
-
-Command format:
-:AWG:CHANnel<n>:AM:MODulate:DEPTh <depth>
-:AWG:CHANnel<n>:AM:MODulate:DEPTh?
-
-Functional description:
-This command is used to set AM modulating depth of the specified channel.
-<depth> represents modulating depth, unit is %. 0% ~ 100%, AM modulating depth is 0% ~ 120%.
-<n>: channel number, n takes value as 1 or 2.
-
-Return format:
-Query returns modulating depth of the specified channel.
-
-For example:
-:AWG:CHANnel1:AM:MODulate:DEPTh 50
-Set modulating depth of channel 1 to 50%.
-:AWG:CHANnel1:AM:MODulate:DEPTh?
-
-Query returns 50.
-
-Command format:
-:AWG:CHANnel<n>:FM:FREQuency:DEV <freq>
-:AWG:CHANnel<n>:FM:FREQuency:DEV?
-
-Functional description:
-This command is used to set frequency deviation of the specified channel FM.
-<freq> represents frequency deviation, unit is Hz. 0Hz ~ the current carrier wave frequency.
-<n>: channel number, n takes value as 1 or 2.
-
-Return format:
-Query returns frequency deviation of the specified channel in scientific notation.
-
-For example:
-:AWG:CHANnel<n>:FM:FREQuency:DEV 2000
-Set frequency deviation of channel 1 to 2 kHz.
-:AWG:CHANnel<n>:FM:FREQuency:DEV?
-
-Query returns 2e+3.
-
-Command format:
-:AWG:CHANnel<n>:ARB:SOURce { INTernal|EXTernal }
-:AWG:CHANnel<n>:ARB:SOURce?
-
-Functional description:
-This command is used to set arbitrary wave source of the specified channel, which divided into internal and
-external.
-<n>: channel number, n takes value as 1 or 2.
-
-Return format:
-Query returns arbitrary wave source of the specified channel.
-
-For example:
-:AWG:CHANnel1:ARB:SOURce INTernal
-Set arbitrary wave source of channel 1 to internal.
-:AWG:CHANnel1:ARB:SOURce?
-
-Query returns INTernal.
-
-Command format:
-:AWG:CHANnel<n>:ARB:INDex <index>
-:AWG:CHANnel<n>:ARB:INDex?
-
-Functional description:
-
-This command is used to set arbitrary wave sequence number stored in the specified channel loading signal
-source.
-<index > represents arbitrary wave sequence number.
-<n>: channel number, n takes value as 1 or 2.
-Return format:
-Query returns arbitrary wave sequence number of the specified channel.
-
-For example:
-:AWG:CHANnel1:ARB:IND 2
-Set the second arbitrary wave stored in channel 1 loading signal source.
-:AWG:CHANnel1:ARB:IND?
-
-Query returns 2.
-
-Command format:
-:AWG:CHANnel<n>:ARB <filename>
-:AWG:CHANnel<n>:ARB?
-
-Functional description:
-This command is used to set the arbitrary wave file name saved in the specified channel loading signal
-source.
-<n>: channel number, n takes value as 1 or 2.
-<filename> represents the file name, the name must be character string data type with double quotation
-marks, such as "test.bsv".
-
-Return format:
-Query returns the arbitrary wave file name of the specified channel.
-
-For example:
-:AWG:CHANnel1:ARB "test.bsv"
-Set the second arbitrary wave stored in channel 1 loading signal source.
-:AWG:CHANnel1:ARB?
-
-Query returns test.bsv
-
-Command format:
-:AWG:CHANnel<n>:ARB:SOURce { INTernal|EXTernal }
-:AWG:CHANnel<n>:ARB:SOURce?
-
-Functional description:
-This command is used to set modulating arbritrary wave source of the specified channel, which divided into
-internal and external.
-<n>: channel number, n takes value as 1 or 2.
-
-Return format:
-Query returns the arbitrary wave source of the specified channel.
-
-For example:
-:AWG:CHANnel1:ARB:SOURce INTernal
-Set channel 1 arbitrary wave source to internal.
-:AWG:CHANnel1:ARB:SOURce?
-
-Query returns INTernal
-
-Command format:
-:AWG:CHANnel<n>:ARB:INDex <index >
-:AWG:CHANnel<n>:ARB:INDex?
-
-Functional description:
-This command is used to set modulating arbitrary wave sequency number stored in the specified channel
-loading signal source.
-<index > represents modulating arbitrary wave sequency number.
-<n>: channel number, n takes value as 1 or 2.
-
-Return format:
-Query returns modulating arbitrary wave sequency number of the specified channel.
-
-For example:
-:AWG:CHANnel1:ARB:IND 2
-Set the second arbitrary wave stored in channel 1 loading signal source.
-:AWG:CHANnel1:ARB:IND?
-
-Query returns 2.
-
-Command format:
-:AWG:CHANnel<n>:ARB <filename>
-:AWG:CHANnel<n>:ARB?
-
-Functional description:
-This command is used to set modulating arbitrary wave file name saved in the specified channel loading
-signal source.
-<n>: channel number, n takes value as 1 or 2.
-<filename> represents the file name, the name must be character string data type with double quotation
-marks, such as "test.bsv".
-
-Return format:
-Query returns modulating arbitrary wave file name of the specified channel.
-
-For example:
-:AWG:CHANnel1:ARB "test.bsv"
-Set the second arbitrary wave stored in channel 1 loading signal source.
-:AWG:CHANnel1:ARB?
-
-Query returns test.bsv.
-
-Command format:
-:AWG:CHANnel<n>:ARB:PLAYmode {{1 | ON} | {0 | OFF}}
-:AWG:CHANnel<n>:ARB:PLAYmode?
-
-Functional description:
-
-This command is used to set arbitrary wave play mode switch of the specified channel.
-ON represents output with original data; OFF represents it can output by extract point.
-<n>: channel number, n takes value as 1 or 2.
-Return format:
-Query returns arbitrary wave play mode switch status of the specified channel. 0 represents OFF, 1
-represents ON.
-
-For example:
-:AWG:CHANnel1:ARB:PLAYmode ON
-Set channel 1 arbitray wave play with original data.
-:AWG:CHANnel1:ARB:PLAYmode?
-
-Query returns 1.
-
-WARB Command
-This command is used to write arbitrary wave file instruction, which including write configuration of fundamental
-arbitrary wave and modulating arbitrary wave.
-
-Command format:
 :AWG:WARB<n>:MODulate <arb file>
 
 Functional description:
@@ -3985,7 +3326,7 @@ LA Command
 This command is used to operate digital channel.
 
 Command format:
-:LA:STATe { {1|ON} | {0|OFF} }
+:LA:STATe { 1 | 0 }
 :LA:STATe?
 
 Functional description:
@@ -4024,7 +3365,7 @@ Set the currently active channel to D3.
 Query returns D3.
 
 Command format:
-:LA:AUTOsort { {1|ON} | {0|OFF} }
+:LA:AUTOsort { 1 | 0 }
 :LA:AUTOsort?
 
 Functional description:
@@ -4045,7 +3386,7 @@ Waveform on the screen is D15-D0 from top to bottom.
 Query returns 1.
 
 Command format:
-:LA:DIGital<n>:DISPlay { {1|ON} | {0|OFF} }
+:LA:DIGital<n>:DISPlay { 1 | 0 }
 :LA:DIGital<n>:DISPlay?
 
 Functional description:
@@ -4116,7 +3457,7 @@ Set the label of D4 to ACK.
 Query returns ACK.
 
 Command format:
-:LA:POD<n>:DISPlay { {1|ON} | {0|OFF} }
+:LA:POD<n>:DISPlay { 1 | 0 }
 :LA:POD<n>:DISPlay?
 
 Functional description:
@@ -4182,8 +3523,7 @@ Command format:
 :LA:TCALibrate?
 
 Functional description:
-This command is used to set or query the delay calibrating time of the digital channel. The default unit is
-s.
+This command is used to set or query the delay calibrating time of the digital channel. The default unit is s.
 <tcal>: real model, -100ns to 100ns.
 Transmission delay of probe cable may cause greater error (zero offset)
 
@@ -4229,7 +3569,7 @@ Query returns GROup1.
 Command format:
 :LA:GROup<n>:DISPlay
 
-{ {1|ON} | {0|OFF} }
+{ 1 | 0 }
 
 :LA:GROup<n>:DISPlay?
 Functional description:
@@ -4267,7 +3607,7 @@ This command is used to set LA bus data and parallel decoding. It can only valid
 instruction.
 
 Command format:
-:LA:BUS<n>:DISPlay { {1|ON} | {0|OFF} }
+:LA:BUS<n>:DISPlay { 1 | 0 }
 :LA:BUS<n>:DISPlay?
 Functional description:
 This command is used to turn on/off LA bus status.
@@ -4306,7 +3646,7 @@ Set LA bus 1 decoding display in binary format.
 Query returns BINary.
 
 Command format:
-:LA:BUS<n>:EVENt { {1|ON} | {0|OFF} }
+:LA:BUS<n>:EVENt { 1 | 0 }
 :LA:BUS<n>:EVENt?
 Functional description:
 This command is used to turn on/off LA bus event list.
@@ -4412,7 +3752,7 @@ Set LA bus 1 data bit order from low to high.
 Query returns POSitive.
 
 Command format:
-:LA:BUS<n>:NREJect { {1|ON} | {0|OFF} }
+:LA:BUS<n>:NREJect { 1 | 0 }
 :LA:BUS<n>:NREJect?
 Functional description:
 This command is used to turn on/off LA bus parallel decoding noise reject function of the oscilloscope.

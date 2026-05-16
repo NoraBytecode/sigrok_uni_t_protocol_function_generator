@@ -11,11 +11,11 @@ pub enum ParseStep {
 
 pub fn parse_commands(file: &mut String) -> Vec<Command> {
     let debug_cmd = false;
-    let debug_description = true;
+    let debug_description = false;
     let debug_example = false;
     let debug_return = false;
     let debug_state = false;
-    let debug_ignored_lines = true;
+    let debug_ignored_lines = false;
     let mut commands = vec![];
     let mut current_command = Command::new();
     let mut step = Unknown;
@@ -47,8 +47,8 @@ pub fn parse_commands(file: &mut String) -> Vec<Command> {
             if debug_state {
                 println!("START EXAM:");
             }
-        } else if line.ends_with(":") {
-            println!("Unexpected header: {line}");
+        } else if line.ends_with(":") && debug_ignored_lines {
+            panic!("Unexpected header: {line}");
         } else {
             match step {
                 CommandName if !line.is_empty() => {

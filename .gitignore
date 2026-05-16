@@ -1,4 +1,5 @@
 /target
 /mso2204-s-programming-manual.pdf
 /.idea
-/output.c
+/generated_from_programming_manual.c
+/generated_from_programming_manual.h

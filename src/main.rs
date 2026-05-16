@@ -1,6 +1,6 @@
 use std::collections::HashMap;
 use std::fs::File;
-use std::io::{Read, Write};
+use std::io::Read;
 #[derive(Default, Debug, Clone)]
 struct Command {
     set: Option<String>,
@@ -25,6 +25,8 @@ impl Command {
 }
 
 fn main() {
+    println!("Parsing programming manual...");
+
     let mut file = String::new();
     File::open("mso2204-s-programming-manual.txt")
         .unwrap()
@@ -36,12 +38,12 @@ fn main() {
     let commands = parse::parse_commands(&mut file);
 
     println!();
-    println!();
+    println!("Generating outputs...");
     println!();
 
-    review_commands(&commands);
+    // review_commands(&commands);
 
-    // generate::generate_c_impl(commands);
+    generate::generate_c_impl(commands);
 }
 
 #[allow(unused)]
@@ -67,8 +69,16 @@ fn find_non_ascii(file: &mut String) {
 fn review_commands(commands: &Vec<Command>) {
     let mut count = 0;
     for cmd in commands {
-        if let Some(get) = &cmd.return_format {
+        if let Some(get) = &cmd.get
+            && cmd.description.is_none()
+        {
             println!("{get}");
+            count += 1;
+        }
+        if let Some(set) = &cmd.set
+            && cmd.description.is_none()
+        {
+            println!("{set}");
             count += 1;
         }
     }
