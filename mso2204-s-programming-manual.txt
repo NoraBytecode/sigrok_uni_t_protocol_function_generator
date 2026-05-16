@@ -1,0 +1,4473 @@
+Command format:
+*IDN?
+Functional description:
+
+For querying manufacture name, model, product serial number and software version.
+Return format:
+
+Manufacture name, model, product serial number, software version separated by dot mark.
+For example:
+
+UNI-T Technologies, MSO2000CS, MSO1000, 00.00.01
+
+Command format:
+*RST
+Functional description:
+
+Restore factory settings and clear the entire error message, send and receive queue buffers.
+
+Command format:
+*OPC
+*OPC?
+
+Functional description:
+This command is used to force the current instruction to complete and marked as the mark position 1.
+
+Return format:
+Query returns whether the currently send instruction is executed, 1 represents it's completed, 0 represents
+it's not complete.
+
+For example:
+*OPC
+
+Mark the executed instruction at mark position 1.
+
+*OPC?
+
+Query returns 1, it represents the command is executed. Otherwise, it's
+not.
+
+SYSTem Command
+The command is used for the basic operation of oscilloscope, including operating control, full keyboard lock, error
+queue and system data setting.
+
+Command format:
+:RUN
+Functional description:
+
+This command is used to start the sampling operating of the oscilloscope.
+
+Command format:
+:STOP
+Functional description:
+
+This command is used to stop the sampling operating of the oscilloscope.
+
+Command format:
+:AUTO
+
+Functional description:
+This command is used to automatically set the control parameter of the instrument, the automatic setting
+can make the best display effect for the input waveform.
+
+Command format:
+:SYSTem:LOCK {{1 | ON} | {0 | OFF}}
+:SYSTem:LOCK?
+
+Functional description:
+This command is used to lock/unlock full keyboard.
+
+Return format:
+Query returns full keyboard locked status, 0 represents locked, 1 represents unlock.
+
+For example:
+:SYSTem:LOCK ON/:SYST:LOCK 1
+
+Full keyboard locked.
+
+:SYSTem:LOCK OFF/:SYST:LOCK 0
+
+Unlock full keyboard.
+
+:SYSTem:LOCK?
+
+Query returns 1, it represents locked.
+
+Command format:
+:SYSTem:ERRor
+:SYSTem:ERRor?
+
+Functional description:
+This command is used to empty error message queue.
+
+Return format:
+
+Query returns the last error message, Query returns error message in the format of "<Message number>, <Message content>".
+<Message number> is an integer;
+<Message content> is an ASCII character string with double quotation marks.
+Such as
+-113,"Undefined header; command cannot be found".
+For example:
+:SYSTem:ERR
+
+Empty error message queue.
+
+:SYSTem:ERR?
+
+Query returns
+-113,"Undefined header; command cannot be found".
+
+Command format:
+:SYSTem:RTC
+
+<year>,<month>,<day>,<hour>,<minute>,<second>
+
+:SYSTem:RTC?
+Functional description:
+This command is used to set the system time.
+
+Return format:
+Query returns year, month, date, hour, minute and second.
+
+For example:
+:SYSTem:RTC 2017,7,7,20,8,8
+
+Set the system time to 20:08:08, 7th, July, 2017.
+
+:SYSTem:RTC?
+
+Query returns 2017,7,7,20,8,8.
+
+Command format:
+:SYSTem:CAL
+
+Functional description:
+This command is used to set the self-calibration of the system, it cannot be normal communicated during
+self-calibration.
+
+Command format:
+:SYSTem:CLEAr
+
+Functional description:
+Empty all the saved waveforms and data settings.
+
+Command format:
+:SYSTem:CYMOmeter {1 | ON} | {0 | OFF}
+:SYSTem:CYMOmeter?
+
+Functional description:
+This command is used to turn on/off the frequency meter.
+
+Return format:
+Query returns the status of frequency meter, 1 represets ON, 0 represents OFF.
+
+For example:
+:SYSTem:CYMOmeter ON
+
+Turn on frequency meter.
+
+:SYSTem:CYMOmeter?
+
+Query returns 1.
+
+Command format:
+:SYSTem:CYMOmeter:FREQuency?
+
+Functional description:
+This command is used to acquire the frequency value of the frequency meter measurement.
+
+Return format:
+Query returns the frequency value of the frequency meter measurement, and invalid value returns *.
+
+For example:
+:SYSTem:CYMOmeter:FREQuency?
+
+Query returns 1.20000E+3.
+
+Command format:
+:SYSTem:SQUare:SELect { 10 Hz | 100 Hz | 1 kHz | 10 kHz }
+:SYSTem:SQUare:SELect?
+
+Functional description:
+This command is used to select square wave output.
+
+Return format:
+Query returns { 10 Hz | 100 Hz | 1 kHz | 10 kHz }.
+
+For example:
+:SYSTem:SQUare:SELect 10 Hz
+
+Select 10 Hz square wave output.
+
+:SYSTem:SQUare:SELect?
+
+Query returns 10 Hz.
+
+Command format:
+:SYSTem:OUTPut:SELect
+
+{ TRIGger | PASS_FAIL }
+
+:SYSTem:OUTPut:SELect?
+Functional description:
+This command is used to set output selection TRIGger or PASS_FAIL (pass&fail).
+
+Return format:
+Query returns { TRIGger | PASS_FAIL }.
+
+For example:
+:SYSTem:OUTPut:SELect TRIG
+
+Output selection sets to trigger.
+
+:SYSTem:OUTPut:SELect?
+
+Query returns TRIG.
+
+Command format:
+:SYSTem:MNUDisplay
+
+{ 5S | 10S | 20S | INFinite}
+
+:SYSTem:MNUDisplay?
+Functional description:
+This command is used to set the menu display time, INFinite represents the menu is always displayed.
+
+Return format:
+Query returns { 5S | 10S | 20S | INFinite }.
+
+For example:
+:SYSTem:MNUDisplay 5S
+Set the menu display time to 5 s, the menu will automatically withdraw after 5 s.
+:SYSTem:MNUDisplay?
+
+Query returns 5 s.
+
+Command format:
+:SYSTem:BRIGhtness
+
+<count>
+
+:SYSTem:BRIGhtness?
+Functional description:
+This command is used to set the screen brightness, <count> takes value from 1~100, the bigger the number,
+the brighter the screen.
+
+Return format:
+Query returns the current screen brightness.
+
+For example:
+:SYSTem:BRIGhtness 50
+
+Set screen brightness to 50.
+
+:SYSTem:BRIGhtness?
+
+Query returns 50.
+
+Command format:
+:SYSTem:VERSion?
+
+Return format:
+Query returns version information, which are 128 bytes character string.
+HW is hardware version number, SW is software version number, PD is created date, ICV is protocol version
+number.
+
+For example:
+:SYST:VERS?
+
+Query returns HW:1.0;SW:1.0;PD:2014-11-20;ICV:1.4.0.
+
+Command format:
+:SYSTem:COMMunicate:LAN:APPLy
+
+Functional description:
+This command is used to take effect the current network parameter immediately.
+
+Command format:
+:SYSTem:COMMunicate:LAN:GATEway
+
+<gateway>
+
+:SYSTem:COMMunicate:LAN:GATEway?
+Functional description:
+This command is used to set the default gateway. <gateway> is belong to the parameter of ASCII character
+string, the format is xxx.xxx.xxx.xxx.
+
+Return format:
+Query returns the default gateway.
+
+For example:
+:SYST:COMM:LAN:GATE
+
+"192.168.1.1"
+
+Set the default gateway to 192.168.1.1.
+
+:SYST:COMM:LAN:GATE?
+
+Query returns 192.168.1.1.
+
+Command format:
+:SYSTem:COMMunicate:LAN:SMASK
+
+<submask>
+
+:SYSTem:COMMunicate:LAN:SMASK?
+Functional description:
+This command is used to set subnet mask. <submask> is belong to the parameter of ASCII character string,
+the format is xxx.xxx.xxx.xxx.
+
+Return format:
+Query returns subnet mask.
+
+For example:
+:SYST:COMM:LAN:SMASK "255.255.255.0"
+
+Set subnet mask to 255.255.255.0.
+
+:SYST:COMM:LAN:SMASK?
+
+Query returns 255.255.255.0.
+
+Command format:
+:SYSTem:COMMunicate:LAN:IPADdress <ip>
+:SYSTem:COMMunicate:LAN:IPADdress?
+
+Functional description:
+This command is used to set IP address. <ip> is belong to the parameter of ASCII character string, the
+format is xxx.xxx.xxx.xxx.
+
+Return format:
+Query returns IP address.
+
+For example:
+:SYST:COMM:LAN:IPAD
+
+"192.168.1.10"
+
+:SYST:COMM:LAN:IPAD?
+
+Set IP address to 192.168.1.10.
+Query returns 192.168.1.10.
+
+Command format:
+:SYSTem:COMMunicate:LAN:DHCP {{1 | ON} | {0 | OFF}}
+:SYSTem:COMMunicate:LAN:DHCP?
+
+Functional description:
+This command is used to switch the configuration mode to automatic IP or manual IP.
+
+Return format:
+Query returns dynamic allocation mode, 0 represents manual IP, 1 represents automatic IP.
+
+For example:
+:SYST:COMM:LAN:DHCP ON
+
+Turn on IP dynamic allocation.
+
+:SYST:COMM:LAN:DHCP?
+
+Query returns 1.
+
+Command format:
+:SYSTem:COMMunicate:LAN:MAC?
+
+Return format:
+Query returns MAC physical address.
+
+For example:
+:SYST:COMM:LAN:MAC?
+
+Query returns 00-2A-A0-AA-E0-56.
+
+Command format:
+:SYSTem:AUTO:CHANnel {AUTO|KEEP}
+:SYSTem:AUTO:CHANnel?
+
+Functional description:
+This command is used to set whether the channel keeps the current status when in automatic setting.
+AUTO represents that the channel is automatically set by the preset parameter; KEEP represents that the
+
+channel is automatically set based on the current status.
+Return format:
+Query {AUTO|KEEP}.
+
+For example:
+:SYSTem:AUTO:CHANnel KEEP
+The channel keeps the automatic setting of the current status.
+:SYSTem:AUTO:CHANnel?
+
+Query returns KEEP.
+
+Command format:
+:SYSTem:AUTO:ACQuire {AUTO|KEEP}
+:SYSTem:AUTO:ACQuire?
+
+Functional description:
+This command is used to set whether the sampling mode keeps the current status.
+AUTO represents that the sampling mode is automatically set by the preset parameter; KEEP represents
+that the sampling mode is automatically set based on the current status.
+
+Return format:
+Query {AUTO|KEEP}.
+
+For example:
+:SYSTem:AUTO:ACQuire KEEP
+The sampling mode keeps the automatic setting of the current status.
+:SYSTem:AUTO:ACQuire?
+
+Query returns KEEP.
+
+Command format:
+:SYSTem:AUTO:TRIGger {AUTO|KEEP}
+:SYSTem:AUTO:TRIGger?
+
+Functional description:
+This command is used to set whether the trigger keeps the current status.
+AUTO represents that the trigger is automatically set by the preset parameter; KEEP represents that the
+trigger is automatically set based on the current status.
+
+Return format:
+Query {AUTO|KEEP}.
+
+For example:
+:SYSTem:AUTO:TRIGger KEEP
+The trigger keeps the automatic setting of the current status.
+:SYSTem:AUTO:TRIGger?
+
+Query returns KEEP.
+
+Command format:
+:SYSTem:AUTO:SIGNal {AUTO|KEEP}
+:SYSTem:AUTO:SIGNal?
+
+Functional description:
+
+This command is used to set whether the channel for input signal (Active channel) keeps the current status
+when inautomatic setting.
+AUTO represents that the active channel is automatically set by the preset parameter; KEEP represents by
+the the active channel is automatically set based on the current status.
+Return format:
+Query {AUTO|KEEP}.
+
+For example:
+:SYSTem:AUTO:SIGNal KEEP
+The active channel keeps the automatic setting of the current status.
+:SYSTem:AUTO:SIGNal?
+
+Query returns KEEP.
+
+Command format:
+:CHANnel<n>:BWLimit {{1|ON}|{0|OFF}}
+:CHANnel<n>:BWLimit?
+
+Functional description:
+This command is used to set the bandwidth limit to ON or OFF.
+ON: turn on bandwidth limit to 20 MHz, to reduce display noise.
+OFF: turn off bandwidth limit to achieve full babdwidth display.
+<n>:{1|2|3|4}, it represents {CH1|CH2|CH3|CH4} separately.
+
+Return format:
+Query returns 1 or 0, it represents ON or OFF separately.
+
+For example:
+:CHAN1:BWL ON
+
+Turn on the bandwidth limit of channel 1.
+
+:CHAN1:BWL?
+Query returns 1, it represents the bandwidth limit of channel 1 is turned on.
+
+Command format:
+:CHANnel<n>:COUPling {DC|AC|GND}
+:CHANnel<n>:COUPling?
+
+Functional description:
+This command is used to set the channel coupling mode. DC represents the AC and DC component that can
+be through the input signal; AC represents the DC component that blocks the input signal; GND represents
+cut-off the input signal.
+<n>: {1|2|3|4}, it represents {CH1|CH2|CH3|CH4} separately.
+
+Return format:
+Query AC, DC or GND.
+
+For example:
+:CHAN1:COUP DC
+
+Set the coupling mode of channel 1 to DC.
+
+:CHAN1:COUP?
+
+Query returns DC.
+
+Command format:
+:CHANnel<n>:DISPlay { {1|ON} | {0|OFF} }
+:CHANnel<n>:DISPlay?
+
+Functional description:
+This command is used to turn on/off the specified channel.
+<n>: {1|2|3|4}, it represents {CH1|CH2|CH3|CH4} separately.
+
+Return format:
+Query returns 1 or 0, it represents ON or OFF separately.
+
+For example:
+:CHAN1:DISP ON
+
+Turn on Channel 1.
+
+MSO/UPO2000 Series
+
+:CHAN1:DISP?
+Query returns 1, it represents the channel 1 is turned on.
+
+Command format:
+:CHANnel<n>:INVert { {1|ON} | {0|OFF} }
+:CHANnel<n>:INVert?
+
+Functional description:
+This command is used to turn on/off the waveform phase reverse.
+ON: turn on the waveform phase reverse.
+OFF: restore the waveform to normal display.
+<n>: {1|2|3|4}, it represents {CH1|CH2|CH3|CH4} separately.
+
+Return format:
+Query returns 1 or 0, it represents ON or OFF.
+
+For example:
+:CHAN1:INV OFF
+
+Turn off the phase reverse of channel 1.
+
+:CHAN1:INV?
+Query returns 0, it represents the phase reverse of channel 1 is turned off.
+
+Command format:
+:CHANnel<n>:PROBe
+
+{ <probe> | 0.001X | 0.01X | 0.1X | 1X | 10X | 100X | 1000X}
+
+:CHANnel<n>:PROBe?
+Functional description:
+This command is used to set the probe attenuation factor which corresponding to probe,probe attenuation
+range 0.001X~1000X.
+<probe>: Self-defined probe attenuation factor.
+<n>: {1|2|3|4}, it represents {CH1|CH2|CH3|CH4} separately.
+
+Return format:
+Query returns if the probe attenuation factor of the oscilloscope is self-defind, it returns the current probe
+attenuation value in scientific notation, unit is X.
+
+For example:
+:CHAN1:PROB 10X
+
+Set the probe attenuation factor of channel 1 to 10.
+
+:CHAN1:PROB?
+
+Query returns 1.000000e+01.
+
+Command format:
+:CHANnel<n>:OFFSet <offset>
+:CHANnel<n>:OFFSet?
+
+Functional description:
+This command is used to set the waveform displacement on vertical direction.
+<n>: {1|2|3|4|5|6|7|8|9}, it represents {CH1|CH2|CH3|CH4|MATH|REFA|REFB|REFC|REFD} separately.
+
+Return format:
+
+Query returns the setting value of offset in scientific notation. Unit is related to :CHANnel<n>:UNITs.
+For example:
+:CHAN1:OFFS 20V
+
+Set the vertical displacement of channel 1 to 20 V.
+
+:CHAN1:OFFS?
+
+Query returns 2.000e001.
+
+Command format:
+:CHANnel<n>:SCALe {<scale> | UP | DOWN}
+:CHANnel<n>:SCALe?
+
+Functional description:
+This command is used to set volts/div scale on vertical direction.
+<scale>: Volts/div scale value;
+UP: Increase one scale based on the current scale of the oscilloscope;
+DOWN: Decrease one scale based on the current scale of the oscilloscope.
+<n>: {1|2|3|4|5|6|7|8|9}, it represents {CH1|CH2|CH3|CH4|MATH|REFA|REFB|REFC|REFD} separately.
+
+Return format:
+Query returns the current volts/div scale vaule in scientific notation. Unit is related to :CHANnel<n>:UNITs.
+
+For example:
+:CHAN1:SCAL 20V
+
+Set the volts/div scale of channel 1 to 20 V.
+
+:CHAN1:SCAL?
+
+Query returns 2.000e001.
+
+:CHAN1:SCAL UP
+
+Increase one scale based on 20 V volts/div scale.
+
+Command format:
+:CHANnel<n>:UNITs {VOLTs|AMPeres|WATTs|UNKNown}
+:CHANnel<n>:UNITs?
+
+Functional description:
+This command is used to set the channel unit to VOLTs, AMPeres, WATTs or UNKNown.
+<n>: {1|2|3|4}, it represents {CH1|CH2| CH3|CH4}.
+
+Return format:
+Query returns VOLTs, AMPeres, WATTs or UNKNown.
+
+For example:
+:CHAN1:UNIT VOLT
+
+Set the unit of channel 1 to VOLTs.
+
+:CHAN1:UNIT?
+
+Query returns VOLTs.
+
+Command format:
+:CHANnel<n>:VERNier { {1|ON} | {0|OFF} }
+:CHANnel<n>:VERNier?
+
+Functional description:
+This command is used to set scale adjusting mode. If scale adjusting mode sets to ON, which is fine tuning.
+Fine tuning can further subdivided within coarse tuning range for improving vertical resolution; if scale
+adjusting mode sets to OFF, which is coarse tuning. It can adjust vertical sensitivity by system 1-2-5.
+
+<n>: {1|2|3|4}, it represents {CH1|CH2| CH3|CH4} separately.
+Return format:
+Query returns 1 or 0, it represents ON or OFF.
+
+For example:
+:CHAN1:VERN ON
+
+Turn on fine tuning of channel 1.
+
+:CHAN1:VERN?
+
+Query returns 1.
+
+Command format:
+:CHANnel<n>:SELect
+:CHANnel<n>:SELect?
+
+Functional description:
+This command is used to select channel.
+<n>: {1|2|3|4|5|6|7|8|9}, it represents {CH1|CH2|CH3|CH4|MATH|REFA|REFB|REFC|REFD} separately.
+
+Return format:
+Query returns 1 or 0, it represents ON or OFF.
+
+For example:
+:CHAN1:SELect
+
+Select channel 1.
+
+:CHAN1:SELect?
+
+Query returns 1, it present the channel is selected.
+
+TIMebase Command
+This command is to change the horizontal scale (timebase) of the current channel and horizontal position of the
+trigger in memory (trigger displacement). Changing the horizontal scale may casue the waveform extended or
+compressed relative to the center of the screen; changing the horizontal position may casue waveform position
+away from the center of screen.
+
+Command format:
+:TIMebase:MODE {MAIN | WINDow}
+:TIMebase:MODE?
+
+Functional description:
+This command is used to set timebase mode, MAIN (main timebase) or WINDow (<Zoomed> timebase).
+
+Return format:
+Query returns MAIN or WINDow.
+
+For example:
+:TIM:MODE MAIN
+
+Set timebase mode to MAIN.
+
+:TIM:MODE?
+
+Query returns MAIN.
+
+Command format:
+:TIMebase:OFFSet <offset>
+
+:TIMebase:OFFSet?
+Functional description:
+This command is used to adjust the offset of MAIN (main timebase), which is displacement of the waveform
+position from the center of the screen.
+
+Return format:
+Query returns <offset> value in scientific notation, unit is s.
+
+For example:
+:TIM:OFFS 1s
+
+Set the offset of MAIN to 1s.
+
+:TIM:OFFS?
+
+Query returns 1.000e000.
+
+Command format:
+:TIMebase:WINDow:OFFSet <offset>
+:TIMebase:WINDow:OFFSet?
+
+Functional description:
+This command is used to adjust the offset of WINDow (<Zoomed> timebase), which is displacement of
+the waveform position from the center of the screen.
+
+Return format:
+Query returns <offset> value in scientific notation, unit is s.
+
+For example:
+:TIM:WIND:OFFS 1
+
+Set the offset of WINDow to 1s.
+
+:TIM:WIND:OFFS?
+
+Query returns 1.000e000.
+
+Command format:
+:TIMebase:SCALe {<scale> | UP | DOWN}
+:TIMebase:SCALe?
+
+Functional description:
+This command is used to set timebase scale of MAIN (main timebase), which is s/div.
+<scale>:Timebase scale value;
+UP: Increase one scale based on the current scale of the oscilloscope;
+DOWN: Decrease one scale based on the current scale of the oscilloscope.
+
+Return format:
+Query returns < scale> value in scientific notation, unit is s/div.
+
+For example:
+:TIM:SCAL 2
+
+Set the offset of MAIN to 2 s/div.
+
+:TIM:SCAL?
+
+Query returns 2.000e000.
+
+Command format:
+:TIMebase:WINDow:SCALe < scale >
+:TIMebase:WINDow:SCALe?
+
+Functional description:
+
+This command is used to set timebase scale of WINDow (<Zoomed> timebase), which is s/div.
+Return format:
+Query returns < scale> value in scientific notation, unit is s/div.
+
+For example:
+:TIM:WIND:SCAL 2
+
+Set the offset of WINDow to 2 s/div.
+
+:TIM:WIND:SCAL?
+
+Query returns 2.000e000.
+
+Command format:
+:TIMebase:INDPendent { {1|ON} | {0|OFF} }
+:TIMebase:INDPendent?
+
+Functional description:
+This command is used to turn on/off timebase independent mode.
+
+Return format:
+Query returns 1 or 0, it represents ON or OFF.
+
+For example:
+:TIM:INDP ON
+
+Turn on timebase independent mode.
+
+:TIM:INDP?
+
+Query returns 1.
+
+Command format:
+:TIMebase:HOLDoff <time>
+:TIMebase:HOLDoff?
+
+Functional description:
+This command is used to set trigger holdoff time, which can set the range to 100ns~10s.
+
+Return format:
+
+For example:
+
+Query returns the value of trigger holdoff time in scientific notation, unit is s.
+:TIM:HOLD 1s
+
+Set trigger holdoff time to 1s.
+
+:TIM:HOLD?
+
+Query returns 1.000e000.
+
+Command format:
+:TIMebase:SPLit:SCReen { OFF | CHANnel1| CHANnel2| CHANnel3| CHANnel4|ALL }
+:TIMebase:SPLit:SCReen?
+
+Functional description:
+This command is used to set the split screen display in main timebase.
+OFF: turn off independent display;
+CHANnel1| CHANnel2| CHANnel3| CHANnel4: The waveform of channel 1, 2, 3, or 4 displays independently;
+ALL: The waveform of all channel displays independently.
+
+Return format:
+Query returns {OFF | CHANnel1| CHANnel2| CHANnel3| CHANnel4 | ALL}.
+
+For example:
+
+:TIMebase:SPLit:SCReen CHANnel1
+The waveform of channel 1 displays independently.
+:TIMebase:SPLit:SCReen?
+
+Query returns CHANnel1.
+
+Command format:
+:TRIGger:MODE <mode>
+:TRIGger:MODE?
+
+Functional description:
+This command is used to set trigger mode and it can automatically suitable for trigger mode of different
+model.
+<mode> contains EDGE (edge trigger), PULSe (pulse width trigger), VIDeo (video trigger), SLOPe (slope
+trigger), RUNT (runt trigger), WINDow (over-amplitude trigger), DELay (delay trigger), TIMeout (timeout
+trigger) DURation (duration time trigger),SHOLd (setup hold trigger), NE (Nth edge trigger) and PATTern
+
+(pattern trigger).
+Return format:
+Query returns the trigger mode.
+
+For example:
+:TRIGger:MODE NE
+
+Set trigger mode to Nth edge trigger.
+
+:TRIGger:MODE?
+
+Query returns NE.
+
+Command format:
+:TRIGger:FORCe
+
+Functional description:
+This command is sutiable for the oscilloscope if there is no properly trigger condition. Executing this
+command to force to produce a trigger signal to generate input waveform and display it.
+
+For example:
+:TRIG:FORC
+
+Force trigger
+
+Command format:
+:TRIGger:SWEep {AUTO|NORMal|SINGle}
+:TRIGger:SWEep?
+
+Functional description:
+This command is used to select trigger sweep mode.
+AUTO: In no trigger condition, the internal will generate a trigger signal to force trigger.
+NORMal: It will be generated only when the trigger condition is met.
+SINGle: Generating single trigger when the trigger condition is met and then stop.
+
+Return format:
+Query returns trigger sweep mode {AUTO|NORMal|SINGle}.
+
+For example:
+:TRIGger:SWEep AUTO
+
+Set channel 1 as AUTO trigger mode.
+
+:TRIGger:SWEep?
+
+Query returns AUTO.
+
+Command format:
+:TRIGger:LEVel:ASETup
+
+Functional description:
+This command is used to set tigger level at the vertical midpoint of signal amplitude.
+
+For example:
+:TRIG:LEVel:ASETup
+
+Set tigger level at the center.
+
+MSO/UPO2000 Series
+
+Command format:
+:TRIGger:STATus?
+
+Functional description:
+Query the current trigger status of the oscilloscope.
+
+Return format:
+Query returns STOP/ARMED/READY/TRIGED/AUTO/SCAN /RESET / REPLAY/ WAIT.
+
+For example:
+:TRIGger:STATus?
+
+Query returns AUTO.
+
+Command format:
+:TRIGger:LEVel <level>
+:TRIGger:LEVel?
+
+Functional description:
+This command is used to set trigger level value of normal trigger mode. Nuerical value of<level> must be
+set after the conversion according to the amplitude volts/div scale and screen information.
+
+Return format:
+Query returns the <level> setting value, unit is V.
+
+For example:
+:TRIG:LEV 2
+
+Set trigger level of the trigger to 2 V.
+
+:TRIG:LEV?
+
+Query returns 2.000e000.
+
+Command format:
+:TRIGger:LEVel:LOW <level>
+:TRIGger:LEVel:LOW?
+
+Functional description:
+This command is used to set low level value of slop trigger. Nuerical value of <level> must be set after the
+conversion according to the amplitude volts/div scale and screen information.
+
+Return format:
+Query returns the <level> setting value, unit is V.
+
+For example:
+:TRIG:LEV:LOW 2
+
+Set trigger level of the trigger to 2 V.
+
+:TRIG:LEV:LOW?
+
+Query returns 2.000e000.
+
+Command format:
+:TRIGger:LEVel:HIGH <level>
+
+:TRIGger:LEVel:HIGH?
+Functional description:
+This command is used to set high level value of slop trigger. Nuerical value of <level> must be set after the
+conversion according to the amplitude volts/div scale and screen information.
+
+Return format:
+Query returns the <level> setting value, unit is V.
+
+For example:
+:TRIG:LEV:HIGH 2
+
+Set trigger level of the trigger to 2 V.
+
+:TRIG:LEV:HIGH?
+
+Query returns 2.000e000.
+
+Command format:
+:TRIGger:SOURce
+
+<source>
+
+:TRIGger:SOURce?
+Functional description:
+This command is used to set signle trigger source, input channel (CHANnel1, CHANnel 2, CHANnel 3,
+CHANnel 4), external trigger (EXT), AC Line (main electricity). EDGE/ PULSe only support AC Line, EXT and
+EXT5 source. VIDeo only support EXT and EXT5 source.
+<source> represents trigger source and take value as follows,
+CHANnel<n>|EXT|EXT5|ACLINE, <n> takes value as 1, 2, 3 or 4.
+
+Return format:
+Query returns trigger source { CHANnel1| CHANnel2| CHANnel3| CHANnel4|EXT|EXT5|ACLINE}.
+
+For example:
+:TRIGger:SOUR CHAN1
+
+Set channel 1 as edge trigger.
+
+:TRIGger:SOUR?
+
+Query returns CHANnel1.
+
+Command format:
+:TRIGger:COUPling {DC|AC|LF|HF|NOISE}
+:TRIGger:COUPling?
+
+Functional description:
+This command is used to set coupling mode, DC (direct current), AC (alternating current), LF (low frequency
+reject), HF (high frequency reject), NOISE (noise reject). Only VIDeo is not support.
+
+Return format:
+Query returns coupling mode {DC|AC|LF|HF|NOISE}.
+
+For example:
+:TRIGger:COUPling AC
+
+Set edge trigger as AC.
+
+:TRIGger:COUPling?
+
+Query returns AC.
+
+Edge Trigger
+Command format:
+:TRIGger:EDGE:SLOPe {POSitive|NEGative|ALTernation}
+:TRIGger:EDGE:SLOPe?
+
+Functional description:
+This command is used to set edge trigger type, which is POSitive (rising edge), NEGative (falling edge) and
+ALTernation (rising/falling edge).
+
+Return format:
+Query returns edge type of trigger source { POSitive | NEGative | ALTernation }.
+
+For example:
+:TRIGger:EDGE:SLOP POS
+
+Set trigger edge to rising edge.
+
+:TRIGger:EDGE:SLOP?
+
+Query returns POSitive.
+
+Pulse Width Trigger
+Command format:
+:TRIGger:PULSe:QUALifier
+
+{GREaterthan | LESSthan | INRange}
+
+:TRIGger:PULSe:QUALifier?
+Functional description:
+This command is used to set the setting condition of pulse time, which is GREaterthan (greater than),
+LESSthan (less than) and INRange (between).
+
+Return format:
+Query returns {GREaterthan | LESSthan | INRange}.
+
+For example:
+:TRIGger:PULSe:QUALifier GRE
+
+Set pulse condition to GREaterthan.
+
+:TRIGger:PULSe:QUALifier?
+
+Query returns GREaterthan.
+
+Command format:
+:TRIGger:PULSe:POLarity
+
+{POSitive | NEGative}
+
+:TRIGger:PULSe:POLarity?
+Functional description:
+This command is used to set pulse polarity, which is POSitive and NEGative.
+
+Return format:
+Query returns { POSitive | NEGative }.
+
+For example:
+
+:TRIGger:PULSe:POL POS
+
+Set pulse polarity to POSitive.
+
+:TRIGger:PULSe:POL?
+
+Query returns POSitive.
+
+Command format:
+:TRIGger:PULSe:TIME
+
+<time>
+
+:TRIGger:PULSe:TIME?
+Functional description:
+This command is used to set time interval of pulse width trigger.
+
+Return format:
+Query returns the current time interval, unit is s.
+
+For example:
+:TRIGger:PULSe:TIME 1
+
+Set time interval of pulse width trigger to 1s.
+
+:TRIGger:PULSe:TIME?
+
+Query returns 1.000e000.
+
+Command format:
+:TRIGger:PULSe:TIME:UPPer <time>
+:TRIGger:PULSe:TIME:UPPer?
+
+Functional description:
+This command is used to set the upper time limit of pulse trigger.
+
+Return format:
+Query returns the current upper time limit, unit is s.
+
+For example:
+:TRIGger:PULSe:TIME:UPPer 1
+
+Set the upper time limit of pulse trigger to 1s.
+
+:TRIGger:PULSe:TIME:UPPer?
+
+Query returns 1.000e000.
+
+Command format:
+:TRIGger:PULSe:TIME:LOWer <time>
+:TRIGger:PULSe:TIME:LOWer?
+
+Functional description:
+This command is used to set the low time limit of pulse trigger.
+
+Return format:
+Query returns the low time limit, unit is s.
+
+For example:
+:TRIGger:PULSe:TIME:LOWer 1
+
+Set the low time limit of pulse trigger to 1s.
+
+:TRIGger:PULSe:TIME:LOWer?
+
+Query returns 1.000e000.
+
+Video Trigger
+Command format:
+:TRIGger:VIDeo:MODE
+
+{ ODD | EVEN | LINE| ALINes}
+
+:TRIGger:VIDeo:MODE?
+Functional description:
+This command is used to set synchronization mode of video trigger, which includes ODD, EVEN, LINE
+(specified line) and ALINes (all lines).
+
+Return format:
+Query returns { ODD | EVEN | LINE| ALIN}.
+
+For example:
+:TRIGger:VIDeo:MODE ODD
+
+Set synchronization mode of video trigger to ODD.
+
+:TRIGger:VIDeo:MODE?
+
+Query returns ODD.
+
+Command format:
+:TRIGger:VIDeo:STANdard
+
+{ NTSC | PAL | SECAM }
+
+:TRIGger:VIDeo:STANdard?
+Functional description:
+This command is used to set video standard.
+
+Return format:
+Query returns { NTSC | PAL | SECAM }.
+
+For example:
+:TRIGger:VIDeo:STANdard NTSC
+
+Set video standard to NTSC.
+
+:TRIGger:VIDeo:STANdard?
+
+Query returns NTSC.
+
+Command format:
+:TRIGger:VIDEO:LINE
+
+<value>
+
+:TRIGger:VIDEO:LINE?
+Functional description:
+This command is used to set the assigned line. <value> represents the assigned line, range is relative to
+video standard.
+
+Return format:
+Query returns the current assigned line.
+
+For example:
+:TRIG:VIDEO:LINE 50
+
+Set the assigned line of video synchronization to 50.
+
+:TRIG:VIDEO:LINE?
+
+Query returns 50.
+
+Slope Trigger
+Command format:
+:TRIGger:SLOPe:QUALifier
+
+{GREaterthan | LESSthan | INRange}
+
+:TRIGger:SLOPe:QUALifier?
+Functional description:
+This command is used to set the setting condition of slop time, which includes GREaterthan (greater than),
+LESSthan (less than) and INRange (between).
+
+Return format:
+Query returns {GREaterthan | LESSthan | INRange}.
+
+For example:
+:TRIGger:SLOPe:QUALifier GRE
+
+Set slop condition to GREaterthan.
+
+:TRIGger:SLOPe:QUALifier?
+
+Query returns GREaterthan.
+
+Command format:
+:TRIGger:SLOPe:SLOPe
+
+{POSitive|NEGative}
+
+:TRIGger:SLOPe:SLOPe?
+Functional description:
+This command is used to set slop trigger type, which includes POSitive (rising) and NEGative (falling).
+
+Return format:
+Query returns {POSitive|NEGative}.
+
+For example:
+:TRIGger:SLOPe:SLOPe POS
+
+Set slop trigger as POSitive.
+
+:TRIGger:SLOPe:SLOPe?
+
+Query returns POSitive.
+
+Command format:
+:TRIGger:SLOPe:TIME
+
+<time>
+
+:TRIGger:SLOPe:TIME?
+Functional description:
+Set the time of slop trigger mode.
+
+Return format:
+Query returns the current time interval, unit is s.
+
+For example:
+:TRIGger:SLOPe:TIME 1
+
+Set the time interval of slop trigger mode to 1s.
+
+:TRIGger:SLOPe:TIME?
+
+Query returns 1.000e000.
+
+Command format:
+:TRIGger:SLOPe:TIME:UPPer <time>
+:TRIGger:SLOPe:TIME:UPPer?
+
+Functional description:
+This command is used to set the upper time limit of slope trigger.
+
+Return format:
+Query returns the upper time limit, unit is s.
+
+For example:
+:TRIGger:SLOPe:TIME:UPPer 1
+
+Set the upper time limit of slope trigger to 1s.
+
+:TRIGger:SLOPe:TIME:UPPer?
+
+Query returns 1.000e000.
+
+Command format:
+:TRIGger:SLOPe:TIME:LOWer <time>
+:TRIGger:SLOPe:TIME:LOWer?
+
+Functional description:
+This command is used to set the low time limit of slope trigger.
+
+Return format:
+Query returns the current time interval, unit is s.
+
+For example:
+:TRIGger:SLOPe:TIME:LOWer 1
+
+Set the low time limit of slope trigger to 1s.
+
+:TRIGger:SLOPe:TIME:LOWer?
+
+Query returns 1.000e000.
+
+Command format:
+:TRIGger:SLOPe:THReshold
+
+{LOW|HIGH|LH}
+
+:TRIGger:SLOPe:THReshold?
+Functional description:
+This command is used to set threshold mode of slop trigger.
+
+Return format:
+Query returns {LOW|HIGH|LH}.
+
+For example:
+:TRIGger:SLOPe:THR HIGH
+
+Set slope trigger threshold to HIGH.
+
+:TRIGger:SLOPe:THR?
+
+Query returns HIGH.
+
+Command format:
+:TRIGger:SLOPe:RATe:LOWer?
+
+Functional description:
+Set the lower limit of the current slop trigger.
+
+Return format:
+Query returns the low limit of slope trigger in scientific notation.
+
+For example:
+:TRIGger:SLOPe:RATe:LOWer?
+
+Query returns 3.210E+000.
+
+Command format:
+:TRIGger:SLOPe:RATe:UPPer?
+
+Functional description:
+Query Set the uuper limit of the current slop trigger.
+
+Return format:
+Query returns the upper limit of slope trigger in scientific notation.
+
+For example:
+:TRIGger:SLOPe:RATe:UPPer?
+
+Query returns 3.210E+000.
+
+Runt Trigger
+Command format:
+:TRIGger:RUNT:QUALifier
+
+{GREaterthan | LESSthan | INRange | NONE}
+
+:TRIGger:RUNT:QUALifier?
+Functional description:
+This command is used to set the setting condition of runt level time, which includes GREaterthan (greater
+than), LESSthan (less than), INRange (within the range) and NONE (random).
+
+Return format:
+Query returns {GREaterthan | LESSthan | INRange | NONE}.
+
+For example:
+:TRIGger:RUNT:QUALifier GRE
+
+Set trigger condition to GREaterthan.
+
+:TRIGger:RUNT:QUALifier?
+
+Query returns GREaterthan.
+
+Command format:
+:TRIGger:RUNT:POLarity
+
+{POSitive | NEGative}
+
+:TRIGger:RUNT:POLarity?
+Functional description:
+This command is used to set the pulse polarity of runt level, which includes POSitive (positive pulse width)
+and NEGative (negative pulse width).
+
+Return format:
+Query returns {POSitive | NEGative}.
+
+For example:
+:TRIGger:RUNT:POL POS
+
+Set the pulse polarity to POSitive.
+
+:TRIGger:RUNT:POL?
+
+Query returns POSitive.
+
+Command format:
+:TRIGger:RUNT:LEVel
+
+{LOW | HIGH | LH }
+
+:TRIGger:RUNT:LEVel?
+Functional description:
+This command is used to set trigger level mode of runt level trigger.
+
+Return format:
+Query returns {LOW | HIGH | LH }.
+
+For example:
+:TRIGger:RUNT:LEV HIGH
+
+Set runt level to HIGH.
+
+:TRIGger:RUNT:LEV?
+
+Query returns HIGH.
+
+Command format:
+:TRIGger:RUNT:TIME
+
+<time>
+
+:TRIGger:RUNT:TIME?
+Functional description:
+This command is used to set time interval of runt level trigger.
+
+Return format:
+Query returns the current time interval, unit is s.
+
+For example:
+:TRIGger:RUNT:TIME 1
+
+Set the time interval of runt level trigger to 1s.
+
+:TRIGger:RUNT:TIME?
+
+Query returns 1.000e000.
+
+Command format:
+:TRIGger:RUNT:TIME:UPPer
+
+<time>
+
+:TRIGger:RUNT:TIME:UPPer?
+Functional description:
+This command is used to set the upper time limit of runt level trigger.
+
+Return format:
+Query returns the current upper time limit, unit is s.
+
+For example:
+:TRIGger:RUNT:TIME:UPPer 1
+
+Set the upper trigger time limit of runt level trigger to 1s.
+:TRIGger:RUNT:TIME:UPPer?
+
+Query returns 1.000e000.
+
+Command format:
+:TRIGger:RUNT:TIME:LOWer
+
+<time>
+
+:TRIGger:RUNT:TIME:LOWer?
+Functional description:
+This command is used to set the lower time limit of runt level trigger.
+
+Return format:
+Query returns the current lower time limit, unit is s.
+
+For example:
+:TRIGger:RUNT:TIME:LOWer 1
+
+Set the lower time limit of runt level trigger to 1s.
+
+:TRIGger:RUNT:TIME:LOWer?
+
+Query returns 1.000e000.
+
+Over-amplitude Trigger
+Command format:
+:TRIGger:WINDow:SLOPe {POSitive|NEGative|ALTernation}
+:TRIGger:WINDow:SLOPe?
+
+Functional description:
+This command is used to set edge type of trigger source, which is POSitive (rising edge), NEGative (falling
+edge) and ALTernation (rising/falling edge).
+
+Return format:
+Query returns edge type of trigger souece {POSitive|NEGative|ALTernation}.
+
+For example:
+:TRIGger:WINDow:SLOP POS
+
+Set window trigger to rising edge.
+
+:TRIGger:WINDow:SLOP?
+
+Query returns POS.
+
+Command format:
+:TRIGger:WINDow:LEVel
+
+{LOW | HIGH | LH }
+
+:TRIGger:WINDow:LEVel?
+Functional description:
+This command is used to set level mode of window trigger.
+
+Return format:
+Query returns {LOW | HIGH | LH }.
+
+For example:
+:TRIGger:WINDow:LEV HIGH
+
+Set window trigger to HIGH.
+
+:TRIGger:WINDow:LEV?
+
+Query returns HIGH.
+
+Command format:
+:TRIGger:WINDow:TIME
+
+<time>
+
+:TRIGger:WINDow:TIME?
+Functional description:
+This command is used to set time interval of window trigger.
+
+Return format:
+Query returns the current time interval, unit is s.
+
+For example:
+:TRIGger:WINDow:TIME 1
+
+Set time interval of window trigger to 1s.
+
+:TRIGger:WINDow:TIME?
+
+Query returns 1.000e000.
+
+Command format:
+:TRIGger:WINDow:POSition
+
+{ENTER|EXIT|TIME}
+
+:TRIGger:WINDow:POSition?
+Functional description:
+This command is used to set window trigger position.
+
+Return format:
+Query returns {ENTER|EXIT|TIME}.
+
+For example:
+:TRIGger:WINDow:POS TIME
+
+Set window trigger position to TIME.
+
+:TRIGger:WINDow:POS?
+
+Query returns TIME.
+
+Delay Trigger
+Command format:
+:TRIGger:DELay:ARM:SOURce
+
+{CHANnel1 | CHANnel2| CHANnel3| CHANnel4}
+
+:TRIGger:DELay:ARM:SOURce?
+Functional description:
+This command is used to set focus source of delay trigger.
+
+Return format:
+Query returns {CHANnel1 | CHANnel2| CHANnel3| CHANnel4}.
+
+For example:
+:TRIGger:DELay:ARM:SOUR CHAN1
+
+Set channel 1 as focus source.
+
+:TRIGger:DELay:ARM:SOUR?
+
+Query returns CHANnel1.
+
+Command format:
+:TRIGger:DELay:ARM:SLOPe
+
+{NEGative | POSitive}
+
+:TRIGger:DELay:ARM:SLOPe?
+Functional description:
+This command is used to set edge type of trigger source, which includes POSitive (rising edge) and
+NEGative (falling edge).
+
+Return format:
+Query returns {NEGative | POSitive}.
+
+For example:
+:TRIGger:DELay:ARM:SLOPe NEG
+
+Set edge type of trigger source to NEGative.
+
+:TRIGger:DELay:ARM:SLOPe?
+
+Query returns NEGative.
+
+Command format:
+:TRIGger:DELay:TRIGger:SOURce
+
+{CHANnel1 | CHANnel2| CHANnel3| CHANnel4}
+
+:TRIGger:DELay:TRIGger:SOURce?
+Functional description:
+This command is used to set trigger source of delay trigger.
+
+Return format:
+Query returns {CHANnel1 | CHANnel2| CHANnel3| CHANnel4}.
+
+For example:
+:TRIGger:DELay:TRIGger:SOUR CHAN1
+
+Set channel 1 as trigger source.
+
+:TRIGger:DELay:TRIGger:SOUR?
+
+Query returns CHANnel1
+
+Command format:
+:TRIGger:DELay:TRIGger:SLOPe
+
+{NEGative | POSitive}
+
+:TRIGger:DELay:TRIGger:SLOPe?
+Functional description:
+This command is used to set edge type of trigger source, which includes POSitive (rising edge) and
+NEGative (falling edge).
+
+Return format:
+Query returns {NEGative | POSitive}.
+
+For example:
+:TRIGger:DELay:TRIGger:SLOPe NEG
+
+Set edge type of trigger source to NEGative.
+
+MSO/UPO2000 Series
+
+:TRIGger:DELay:TRIGger:SLOPe?
+
+Query returns NEGative
+
+Command format:
+:TRIGger:DELay:QUALifier
+
+{ GREaterthan | LESSthan | INRange | OUTRange }
+
+:TRIGger:DELay:QUALifier?
+Functional description:
+This command is used to set time interval condition of delay trigger, which includes GREaterthan (greater
+than), LESSthan (less than), INRange (within in the range) and OUTRange (out of the range).
+
+Return format:
+Query returns { GREaterthan | LESSthan | INRange | OUTRange }.
+
+For example:
+:TRIGger:DELay:QUALifier GRE
+
+Set slope condition to GREaterthan.
+
+:TRIGger:DELay:QUALifier?
+
+Query returns GREaterthan.
+
+Command format:
+:TRIGger:DELay:TIME
+
+<time>
+
+:TRIGger:DELay:TIME?
+Functional description:
+This command is used to set the time interval of delay trigger.
+
+Return format:
+Query returns the current time interval, unit is s.
+
+For example:
+:TRIGger:DELay:TIME 1
+
+Set the time interval ot delay trigger to 1s.
+
+:TRIGger:DELay:TIME?
+
+Query returns 1.000e000.
+
+Command format:
+:TRIGger:DELay:TIME:UPPer
+
+<time>
+
+:TRIGger:DELay:TIME:UPPer?
+Functional description:
+This command is used to set the upper time limit of delay trigger.
+
+Return format:
+Query returns the current upper time limit, unit is s.
+
+For example:
+:TRIGger:DELay:TIME:UPPer 1
+
+Set the upper time limit of trigger delay to 1s.
+
+:TRIGger:DELay:TIME:UPPer?
+
+Query returns 1.000e000.
+
+Command format:
+:TRIGger:DELay:TIME:LOWer <time>
+:TRIGger:DELay:TIME:LOWer?
+
+Functional description:
+This command is used to set the lower time limit of delay trigger.
+
+Return format:
+Query returns the current lower time limit, unit is s.
+
+For example:
+:TRIGger:DELay:TIME:LOWer 1
+
+Set the lower time limit of delay trigger to 1s.
+
+:TRIGger:DELay:TIME:LOWer?
+
+Query returns 1.000e000.
+
+Command format:
+:TRIGger:DELay:SELect
+
+<SOURce<n>>
+
+:TRIGger:DELay:SELect
+Functional description:
+This command is used to switch the selected source. SOURce<n> represents source, n takes value as 1 or
+2.
+SOURce1 represents focus source; SOURce2 represents trigger source.
+
+Return format:
+Query returns { SOURce1 | SOURce2 }.
+
+For example:
+:TRIGger:DELay:SELect SOURce1
+
+Set to select the foucs trigger.
+
+:TRIGger:DELay:SELect?
+
+Query returns SOURce1.
+
+Timeout Trigger
+Command format:
+:TRIGger:TIMEOUT:TIME <time>
+:TRIGger:TIMEOUT:TIME?
+
+Functional description:
+This command is used to set time interval of timeout tigger.
+
+Return format:
+Query returns the current time interval, unit is s.
+
+For example:
+:TRIGger:TIMEOUT:TIME 1
+
+Set time interval of timeout tigger to 1s.
+MSO/UPO2000 Series
+
+:TRIGger:TIMEOUT:TIME?
+
+Query returns 1.000e000.
+
+Command format:
+:TRIGger:TIMEOUT:SLOPe {POSitive|NEGative|ALTernation}
+:TRIGger:TIMEOUT:SLOPe?
+
+Functional description:
+This command is used to set edge type of trigger souece, which includes POSitive (rising edge), NEGative
+(falling edge) and ALTernation (rising/falling edge).
+
+Return format:
+Query returns edge type of trigger souece {POSitive|NEGative|ALTernation}.
+
+For example:
+:TRIGger:TIMEOUT:SLOP POS
+
+Set edge trigger to POSitive.
+
+:TRIGger:TIMEOUT:SLOP?
+
+Query returns POSitive.
+
+Duration Trigger
+Command format:
+:TRIGger:DURation:PATTern
+
+{ HIGH | LOW | X }
+
+:TRIGger:DURation:PATTern?
+Functional description:
+This command is used to set pattern of duration trigger, which is HIGH (pattern value is 1), LOW (pattern
+value is 0) and X (channel is invalid).
+
+Return format:
+Query returns { HIGH | LOW | X }.
+
+For example:
+:TRIGger:DURation:PATTern HIGH
+
+Set patter of duration trigger to 1.
+
+:TRIGger:DURation:PATTern?
+
+Query returns HIGH.
+
+Command format:
+:TRIGger:DURation:QUALifier
+
+{ GREaterthan | LESSthan | INRange }
+
+:TRIGger:DURation:QUALifier?
+Functional description:
+This command is used to set time interval condition, which includes GREaterthan (greater than),
+LESSthan (less than) and INRange (within the range).
+
+Return format:
+Query returns { GREaterthan | LESSthan | INRange }.
+
+For example:
+:TRIGger:DURation:QUALifier GRE
+
+Set slope condition to GREaterthan.
+
+:TRIGger:DURation:QUALifier?
+
+Query returns GREaterthan.
+
+Command format:
+:TRIGger:DURation:TIME:LOWer
+
+<time>
+
+:TRIGger:DURation:TIME:LOWer?
+Functional description:
+This command is used to set the lower time limit of duration trigger. It can be set when time interval
+condition is GREaterthan (greater than).
+
+Return format:
+Query returns the current lower limit, unit is s.
+
+For example:
+:TRIGger:DURation:TIME:LOWer 1
+
+Set the lower time limit of duration trigger to 1s.
+
+:TRIGger:DURation:TIME:LOWer?
+
+Query returns 1.000e000.
+
+Command format:
+:TRIGger:DURation:TIME:UPPer
+
+<time>
+
+:TRIGger:DURation:TIME:UPPer?
+Functional description:
+This command is used to set the upper time limit of duration trigger. It can be set when time interval
+condition is LESSthan (less than).
+
+Return format:
+Query returns the current upper time limit, unit is s.
+
+For example:
+:TRIGger:DURation:TIME:UPPer 1
+
+Set the upper time limit of duration trigger to 1s.
+
+:TRIGger:DURation:TIME:UPPer?
+
+Query returns 1.000e000.
+
+Setup Hold Trigger
+Command format:
+:TRIGger:SHOLd:DATA:SOURce
+
+{CHANnel1 | CHANnel2| CHANnel3| CHANnel4}
+
+:TRIGger:SHOLd:DATA:SOURce?
+Functional description:
+This command is used to set data source of setup hold trigger.
+
+Return format:
+Query returns {CHANnel1 | CHANnel2| CHANnel3| CHANnel4}.
+
+For example:
+:TRIGger:SHOLd:DATA:SOUR CHAN1
+
+Set channel 1 as data source.
+
+:TRIGger:SHOLd:DATA:SOUR?
+
+Query returns CHANnel1.
+
+Command format:
+:TRIGger:SHOLd:CLOCK:SOURce
+
+{CHANnel1 | CHANnel2| CHANnel3| CHANnel4}
+
+:TRIGger:SHOLd:CLOCK:SOURce?
+Functional description:
+This command is used to set clock source of setup hold trigger.
+
+Return format:
+Query returns {CHANnel1 | CHANnel2| CHANnel3| CHANnel4}.
+
+For example:
+:TRIGger:SHOLd:CLOCK:SOUR CHAN1
+
+Set channel 1 as clock source.
+
+:TRIGger:SHOLd:CLOCK:SOUR?
+
+Query returns CHANnel1.
+
+Command format:
+:TRIGger:SHOLd:SLOPe
+
+{POSitive|NEGative}
+
+:TRIGger:SHOLd:SLOPe?
+Functional description:
+This command is used to set edge type of setup hold trigger, which includes POSitive (rising edge) and
+NEGative (falling edge).
+
+Return format:
+Query returns {POSitive|NEGative}.
+
+For example:
+:TRIGger:SHOLd:SLOPe POS
+
+Set setup hold trigger to POSitive.
+
+:TRIGger:SHOLd:SLOPe?
+
+Query returns POSitive.
+
+Command format:
+:TRIGger:SHOLd:PATTern { HIGH | LOW }
+:TRIGger:SHOLd:PATTern?
+
+Functional description:
+This command is used to set pattern of setup hold trigger, which includes HIGH (pattern value is 1) and LOW
+(pattern value is 0).
+
+Return format:
+Query returns { HIGH | LOW }.
+
+For example:
+:TRIGger:SHOLd:PATTern HIGH
+
+Set pattern of setup hold trigger to 1.
+
+:TRIGger:SHOLd:PATTern?
+
+Query returns HIGH.
+
+Command format:
+:TRIGger:SHOLd:MODE
+
+{ SETup | HOLD | SH }
+
+:TRIGger:SHOLd:MODE?
+Functional description:
+This command is used to set time mode of setup hold trigger, which includes SETup (setup time) , HOLD
+(hold time) and SH (setup hold time).
+
+Return format:
+Query returns { SETup | HOLD | SH }.
+
+For example:
+:TRIGger:SHOLd:MODE HOLD
+
+Set time mode of setup hold trigger to HOLD.
+
+:TRIGger:SHOLd:MODE?
+
+Query returns HOLD.
+
+Command format:
+:TRIGger:SHOLd:TIME
+
+<time>
+
+:TRIGger:SHOLd:TIME?
+Functional description:
+This command is used to set time interval of setup hold trigger.
+
+Return format:
+Query returns the current time interval, unit is s.
+
+For example:
+:TRIGger:SHOLd:TIME 1
+
+Set time interval of setup hold trigger to 1s.
+
+:TRIGger:SHOLd:TIME?
+
+Query returns 1.000e000.
+
+Command format:
+:TRIGger:SHOLd:SELect
+
+<SOURce<n>>
+
+:TRIGger:SHOLd:SELect
+Functional description:
+This command is used to switch the selected source. SOURce<n> represents source, n takes value as 1 or
+2.
+SOURce1 represents data source; SOURce2 represents clock source.
+
+Return format:
+Query returns { SOURce1 | SOURce2 }.
+
+For example:
+
+:TRIGger:SHOLd:SELect SOURce1
+
+Set the selected focus source.
+
+:TRIGger:SHOLd:SELect?
+
+Query returns SOURce1.
+
+Nth edge Trigger
+Command format:
+:TRIGger:NEDGE:SLOPe {POSitive|NEGative}
+:TRIGger:NEDGE:SLOPe?
+
+Functional description:
+This command is used to set edge type of the trigger, which includes POSitive (rising edge) and NEGative
+(falling edge).
+
+Return format:
+Query returns edge type of the trigger {POSitive|NEGative }.
+
+For example:
+:TRIGger:NEDGE:SLOP POS
+
+Set edge trigger to POSitive.
+
+:TRIGger:NEDGE:SLOP?
+
+Query returns POSitive.
+
+Command format:
+:TRIGger:NEDGE:TIME
+
+<time>
+
+:TRIGger:NEDGE:TIME?
+Functional description:
+This command is used to set time interval of Nth edge trigger.
+
+Return format:
+Query returns the current time interval, unit is s.
+
+For example:
+:TRIGger:NEDGE:TIME 1
+
+Set time interval of Nth edge trigger to 1s.
+
+:TRIGger:NEDGE:TIME?
+
+Query returns 1.000e000.
+
+Command format:
+:TRIGger:NEDGE:VALue <value>
+:TRIGger:NEDGE:VALue?
+
+Functional description:
+This command is used to set Nth edge value, <value> is integer value and the range can set to 0~65535.
+
+Return format:
+Query returns the current Nth edge value.
+
+For example:
+:TRIGger:NEDGE:VALue 100
+
+Set Nth edge value to 100.
+
+:TRIGger:NEDGE:VALue?
+
+Query returns 100.
+
+Pattern Trigger
+Command format:
+:TRIGger:PATTern:PATTern
+
+{ HIGH | LOW | X | POSitive | NEGative }
+
+:TRIGger:PATTern:PATTern?
+Functional description:
+This command is used to set pattern trigger, which includes HIGH (pattern value is 1), LOW (pattern value is
+0) , X (channel is invalid), POSitive (rising edge), NEGative (falling edge).
+
+Return format:
+Query returns { HIGH | LOW | X | POSitive | NEGative }.
+
+For example:
+:TRIGger:PATTern:PATTern HIGH
+
+Set patter trigger to 1.
+
+:TRIGger:PATTern:PATTern?
+
+Query returns HIGH.
+
+CURSor Command
+This command is uset to set cursor parameter to measure the waveform data on the screen.
+
+Command format:
+:CURSor:MODE { TRACK | INDependent }
+:CURSor:MODE?
+
+Functional description:
+This command is used to set cursor mode, which includes TRACK and INDependent.
+
+Return format:
+Query returns { TRACK | INDependent }.
+
+For example:
+:CURSor:MODE TRACK
+
+Set cursor mode to TRACK.
+
+:CURSor:MODE?
+
+Query returns TRACK.
+
+Command format:
+:CURSor:TYPE
+
+{AMPlitude | TIME| SCReen | CLOSe }
+
+:CURSor:TYPE?
+Functional description:
+This command is used to set cursor type of cursor mode, which includes AMPlitude, TIME, CLOSe and
+SCReen.
+
+Return format:
+Query returns {AMPlitude | TIME | SCReen| CLOSe }.
+
+For example:
+:CURSor:TYPE AMP
+
+Set cursor type to AMPlitude.
+
+:CURSor:TYPE?
+
+Query returns AMPlitude.
+
+Command format:
+:CURSor:SOURce
+
+<source>
+
+:CURSor:SOURce?
+Functional description:
+This command is used to set cursor source of manual cursor mode.
+<source> takes value as {CHANnel<n>|MATH| REFA | REFB | REFC | REFD}, n takes value as 1, 2, 3 or 4.
+
+Return format:
+Query returns { CHANnel1 | CHANnel2 | CHANnel3 | CHANnel4| MATH| REFA | REFB | REFC | REFD }.
+
+For example:
+:CURSor:SOURce CHAN1
+
+Set channel 1 as cursor source.
+
+:CURSor:SOURce?
+
+Query returns CHANnel1.
+
+Command format:
+:CURSor:CURAX
+
+<value>
+
+:CURSor:CURAX?
+Functional description:
+This command is used to set the horizontal position of cursor line A.
+The range of time base YT mode is from left to right [0,699]. The range of time base of XY mode is from left
+to right [28,227].
+
+Return format:
+Query returns the horizontal position of cursor line A.
+
+For example:
+:CURSor:CURAX 50
+
+Set the horizontal position of cursor line A to 50 by manual.
+
+:CURSor:CURAX?
+
+Query returns 50.
+
+Command format:
+:CURSor:CURAY
+
+<value>
+
+:CURSor:CURAY?
+
+Functional description:
+This command is used to set the vertical position of cursor line A. The range is from down to top [28,227].
+
+Return format:
+Query returns the vertical position of cursor line A.
+
+For example:
+:CURSor:CURAY 50
+
+Set the vertical position of cursor line A to 50 by manual.
+
+:CURSor:CURAY?
+
+Query returns 50.
+
+Command format:
+:CURSor:CURBX
+
+<value>
+
+:CURSor:CURBX?
+Functional description:
+This command is used to set the horizontal position of cursor line B. The range of time base YT mode is
+from left to right [0,699]. The range of time base of XY mode is from left to right [28,227].
+
+Return format:
+Query returns the horizontal position of cursor line B.
+
+For example:
+:CURSor:CURBX 50
+
+Set the horizontal position of cursor line B to 50 by manual.
+
+:CURSor:CURBX?
+
+Query returns 50.
+
+Command format:
+:CURSor:CURBY
+
+<value>
+
+:CURSor:CURBY?
+Functional description:
+This command is used to set the vertical position of cursor line B. The range is from down to top [28,227].
+
+Return format:
+Query returns the vertical position of cursor line B.
+
+For example:
+:CURSor:CURBY 50
+
+Set the vertical position of cursor line B to 50 by manual.
+
+:CURSor:CURBY?
+
+Query returns 50.
+
+Command format:
+:CURSor:AXValue?
+
+Functional description:
+Query X value at cursor A, unit is determined by the amplitude unit of the currently selected channel.
+
+Return format:
+Query returns X value at the current cursor A in scientific notation.
+
+For example:
+:CURSor:AXV?
+
+Query returns 2.000000E+02.
+
+Command format:
+:CURSor:AYValue?
+
+Functional description:
+Query Y value at cursor A, unit is determined by the amplitude unit of the currently selected channel.
+
+Return format:
+Query returns Y value at the current cursor A in scientific notation.
+
+For example:
+:CURSor:AYV?
+
+Query returns 2.000000E+02.
+
+Command format:
+:CURSor:BXValue?
+
+Functional description:
+Query X value at cursor B, unit is determined by the amplitude unit of the currently selected channel.
+
+Return format:
+Query returns X value at the current cursor B in scientific notation.
+
+For example:
+:CURSor:BXV?
+
+Query returns 2.000000E+02.
+
+Command format:
+:CURSor:BYValue?
+
+Functional description:
+Query Y value at cursor B, unit is determined by the amplitude unit of the currently selected
+
+channel.
+
+Return format:
+Query returns Y value at the current cursor B in scientific notation.
+
+For example:
+:CURSor:BYV?
+
+Query returns 2.000000E+02.
+
+Command format:
+:CURSor:XDELta?
+
+Functional description:
+Query the X difference deltaX between cursor A and cursor B in cursor tracking measurement.
+
+Return format:
+
+Query returns the current X difference between cursor A and cursor B in scientific notation.
+For example:
+
+:CURSor:XDEL?
+
+Query returns 2.000000E+02.
+
+Command format:
+:CURSor:YDELta?
+Functional description:
+
+Query the Y difference deltaY between cursor A and cursor B in cursor tracking measurement. The unit is the
+same as the unit of the currently selected channel.
+Return format:
+
+Query returns the current Y difference between cursor A and cursor B in scientific notation.
+For example:
+
+:CURSor:YDEL?
+
+Query returns 2.000000E+02.
+
+Command format:
+:CURSor:XY?
+Functional description:
+
+Query all the measurement parameter of cursor measurement command :DISPlay:TYPE in XY mode.
+Return format:
+
+Query returns all the measurement parameter in XY mode. The numerical value with the standard unit and returned
+in scientific notation.
+The return order refers to Appendix 3:Cursor Measurement in XY mode . The order is from up to down in
+sequence.
+For example:
+
+:CURSor:XY?
+Query returns all cursor measurement parameter in XY12 mode, such as "1.0E+02, 3.0E+01,..."
+
+FILE Command
+This command is used to set reference waveform and storage function.
+
+Command format:
+:FILE:LOAD <filename>, [<source>], [<disk>]
+Functional description:
+
+This command is used to load waveform to the reference channel or set the data.
+<filename> represents the filename and it must be character string data with double quotation mark, for
+example "test.bsv".
+- The file name of *.dat represents load waveform data of a file into the reference channel, it matched with the oscilloscope's suffix name.
+- The file name of *.set represents load the setting data of a file into the oscilloscope, it matched with the oscilloscope's suffix name.
+- The file name of *.bode.csv represents load the bode diagram data of a file into the oscilloscope, it matched with the oscilloscope's suffix name. And it's only effect to U flash disk.
+
+<source > represents reference channel {REFA | REFB | REFC | REFD}, optional parameter. Only valid when
+loading waveform data.
+- REFA represents reference channel A
+
+- REFA represents reference channel B
+
+- REFA represents reference channel C
+
+- REFA represents reference channel D
+
+<disk> represents memory medium { FLASH | UDISK }, optional parameter. Omitting represents internal data
+of FLASH.
+- FLASH represents internal data.
+
+- UDISK represents U flash disk data.
+For example:
+
+FILE:LOAD "test.dat",REFA,UDISK
+Load test.dat waveform data from U flash disk into reference channel A.
+FILE:LOAD "system-set-up01.set"
+Load position 1 configuration data from internal medium into the oscilloscope.
+FILE:LOAD "001.bode.csv"
+Load the bode diagram fata from U flash disk into the oscilloscope.
+Notes:When the oscilloscope can not self-defined the file name and suffix
+The file name of internal storage setting must be"system-set-up01.set"~ "system-set-up255.set", the
+
+maximum limit is 255 files.
+The file name of internal storage bsv file must be"wave01.bsv"~" wave255.bsv", the maximum limit is 255 files.
+
+Command format:
+:FILE:SAVE <filename>, [<source>], [<disk>]
+Functional description:
+
+This command is used to set channel waveform or the setting data into file.
+<filename> represents the file name and it must be character string data with double quotation mark, for
+example "test.bsv".
+- The file name of *.dat represents load waveform data of a file into the reference channel, it matched
+with the oscilloscope's suffix name.
+
+- The file name of *.set represents load the setting data of a file into the oscilloscope, it matched with the
+oscilloscope's suffix name.
+
+- The file name of *.bode.csv represents load the bode diagram data of a file into the oscilloscope, it
+matched with the oscilloscope's suffix name. And it's only effect to U flash disk.
+
+<source > represents physical channel {CHANnel1 | CHANnel2| CHANnel3| CHANnel4} optional parameter. Only
+valid when saving waveform data.
+- CHANnel1 represents channel 1.
+
+- CHANnel2 represents channel 2.
+
+- CHANnel3 represents channel 3.
+
+- CHANnel4 represents channel 4.
+
+MSO/UPO2000 Series
+
+<disk> represents storage medium { FLASH | UDISK }, optional parameter. Omitting represents internal data of
+FLASH.
+
+- FLASH represents internal data.
+
+- UDISK represents U flash disk data.
+For example:
+
+FILE:SAVE "test.dat",CHANnel1,UDISK
+Save waveform data of channel 1 as test.csv format into U flash disk.
+FILE:SAVE "system-set-up01.set"
+The configuration data of oscilloscope save as 1 position of internal medium.
+FILE:SAVE "wave01.dat",CHANnel1,FLASH
+Save waveform data of channel 1 into internal medium.
+FILE:SAVE "wave01.dat",CHANnel1
+Save waveform data of channel 1 into internal medium.
+FILE:SAVE "system-set-up01.set",FLASH
+The configuration data of oscilloscope save as internal medium.
+FILE:SAVE "system-set-up01.set"
+The configuration data of oscilloscope save as 1 position of internal medium.
+FILE:SAVE "001.bode.csv",UDISK
+Load the bode diagram fata from U flash disk into the oscilloscope.
+Notes: When the oscilloscope can not self-defined the file name and suffix
+The file name of internal storage setting must be"system-set-up01.set" ~ "system-set-up255.set", the maximum limit is 255 files.
+The file name of internal storage bsv file must be"wave01.bsv" ~ " wave255.bsv", the maximum limit is 255 files.
+
+RECord Command
+This command is used to set recording waveform function of the oscilloscope.
+
+Command format:
+:RECord:ENABle { {1|ON} | {0|OFF} }
+:RECord:ENABle?
+
+Functional description:
+This command is used to turn on/off recording waveform function.
+
+Return format:
+Query returns 1 or 0, it respectively represents ON or OFF.
+
+For example:
+:RECord:ENABle ON
+
+Turn on recording waveform function.
+
+:RECord:ENABle?
+Query returns 1, it represents recording waveform function is turned on.
+
+Command format:
+:RECord:STARt { {1|ON} | {0|OFF} }
+:RECord:STARt?
+
+Functional description:
+This command is used to start/stop recording waveform.
+
+Return format:
+Query returns 1 or 0, it respectively represents ON or OFF.
+
+For example:
+:RECord:STARt ON
+
+Start to recording waveform.
+
+:RECord:STARt?
+Query returns 1, it represents the recording waveform is started.
+
+Command format:
+:RECord:FAST { {1|ON} | {0|OFF} }
+:RECord:FAST?
+
+Functional description:
+This command is used to turn on/off quick recording waveform.
+
+Return format:
+Query returns 1 or 0, it respectively represents ON or OFF.
+
+For example:
+:RECord:FAST ON
+
+Turn on quick recording waveform.
+
+:RECord:FAST?
+Query returns 1, it represents quick recording waveform is started.
+
+Command format:
+:RECord:INTerval <time>
+:RECord:INTerval?
+
+Functional description:
+This command is used to set time interval of recording waveform.
+
+Return format:
+Query returns time interval of recording waveform in scientific notation, unit is s.
+
+For example:
+:RECord:INTerval 200ns
+
+Set play delay time of recording waveform to 200ns.
+
+:RECord:INTerval?
+
+Query returns 2.000e-004.
+
+Command format:
+:RECord:PLAY { {1|ON} | {0|OFF} }
+:RECord:PLAY?
+
+Functional description:
+This command is used to start or stop play recording waveform.
+
+Return format:
+Query returns 1 or 0, it respectively represents ON or OFF.
+
+For example:
+:RECord:PLAY ON
+
+Start to play recording waveform.
+
+:RECord:PLAY?
+Query returns 1, it represents start to play the recording waveform.
+
+Command format:
+:RECord:PLAY:DELay <time>
+:RECord:PLAY:DELay?
+
+Functional description:
+This command is used to set play delay time of recording waveform.
+
+Return format:
+Query returns play delay time of recording waveform in scientific notation, unit is s.
+
+For example:
+:RECord:PLAY:DELay 20ms
+
+Set play delay time of recording waveform to 20ms.
+
+:RECord:PLAY:DELay?
+
+Query returns 2.000e-002.
+
+Command format:
+:RECord:CURRent <value>
+:RECord:CURRent?
+
+Functional description:
+This command is used to set or query the current frame of recording waveform.
+
+Return format:
+Query returns the curren frame of recording waveform, it is integer data.
+
+For example:
+:RECord:CURRent 100
+
+Set the current frame of recording waveform to 100.
+
+:RECord:CURRent?
+
+Query returns 100.
+
+Command format:
+:RECord:FRAMes <value>
+:RECord:FRAMes?
+
+Functional description:
+This command is used to set or query the frame number of recording waveform.
+
+Return format:
+Query returns the frame of recording waveform, it is integer data.
+
+For example:
+:RECord:FRAMes 400
+
+Set the frame number of recording waveform to 400.
+:RECord:FRAMes?
+
+MSO/UPO2000 Series
+
+Query returns 400.
+
+DVM Command
+This command is used to set the function of digital voltage meter.
+
+Command format:
+:DVM:ENABle { {1|ON} | {0|OFF} }
+:DVM:ENABle?
+
+Functional description:
+This command is used to set or query the function (ON or OFF) of digital voltage meter.
+
+Return format:
+Query returns 1 or 0, it repectively represents ON or OFF.
+
+For example:
+:DVM:ENABle ON
+
+Open the digital voltage meter.
+
+:DVM:ENABle?
+
+Query returns 1.
+
+Command format:
+:DVM:SOURCe <source>
+:DVM:SOURCe?
+
+Functional description:
+This command is used to set or query the source of digital voltage meter.
+<source>:CHANnel<n>, n takes value as 1 or 2.
+
+Return format:
+Query returns {CHANnel1 | CHANnel2 }.
+
+For example:
+:DVM:SOURCe CHANnel1
+
+Set the source to CH1.
+
+:DVM:SOURCe?
+
+Query returns CHANnel1.
+
+Command format:
+:DVM:MODE {ACRMs|DC|DCRMs}
+:DVM:MODE?
+
+Functional description:
+This command is used to set ot query the mode of digital voltage meter.
+
+Return format:
+Query returns {ACRMs|DC|DCRMs}.
+
+For example:
+:DVM:MODE DC
+:DVM:MODE?
+
+Set the mode of digital voltage meter to DC.
+Query returns DC.
+
+MSO/UPO2000 Series
+
+Command format:
+:DVM:CURRent?
+
+Functional description:
+This command is used to query the current voltage value of digital voltage meter.
+
+Return format:
+Query returns the currently tested voltage value with the standard unit of digital voltage meter in scientific
+notation. The unit is decided by :DVM:MODE.
+
+For example:
+:DVM:CURRent?
+
+The currently tested voltage value is 3.000e-003.
+
+Command format:
+:ACQuire:TYPE {NORMal | AVERage | PEAKdetect | ENVelope | HRESolution }
+:ACQuire:TYPE?
+
+Functional description:
+This command is used to set sampling mode of the oscilloscope, which is NORMal, AVERage, PEAKdetect,
+ENVelope and HRESolution.
+Return format:
+Query returns {NORMal | AVERage | PEAKdetect | ENVelope | HRESolution }.
+
+For example:
+:ACQ:TYPE AVER
+
+Set sampling mode to AVERage.
+
+:ACQ:TYPE?
+
+Query returns AVERage.
+
+Command format:
+:ACQuire:AVERages:COUNt
+
+<count>
+
+:ACQuire:AVERages:COUNt?
+Functional description:
+This command is used to set the number of average sampling mode, <count> stepped as Nth power of 2,
+and takes value form 2~8192, 1 <= N <= 30.
+
+Return format:
+Query returns the current number of average sampling mode.
+
+For example:
+:ACQ:AVER:COUN 32
+
+Set the number of average sampling mode to 32.
+
+:ACQ:AVER:COUN?
+
+Query returns 32.
+
+Command format:
+:ACQuire:MEMory:DEPTh { AUTO | 700 | 7K | 70K | 700K | 7M | 14M | 28M | 56M }
+:ACQuire:MEMory:DEPTh?
+
+Functional description:
+This command is used to set storage depth of sampling mode, it will self-adapting according to the storage
+depth of different mode.
+
+Return format:
+Query returns { AUTO | 700 | 7K | 70K | 700K | 7M | 14M | 28M | 56M }.
+
+For example:
+:ACQ:MEM:DEPT AUTO
+
+Set storage depth to AUTO.
+
+:ACQ:MEM:DEPT?
+
+Query returns AUTO.
+
+DISPlay Command
+This command is used to set or query the diplay function or data of the oscilloscope.
+
+Command format:
+:DISPlay:DATA?
+
+Functional description:
+This command is used to query the current image data of the oscilloscope.
+Return format:
+Query returns BMP format image data, returned data is conform with Appendix 2:IEEE 488.2 binary data
+format.
+
+For example:
+:DISPlay:DATA?
+
+Query returns image data.
+
+Command format:
+:DISPlay:FORMat
+
+{ VECTors | DOTS }
+
+:DISPlay:FORMat?
+Functional description:
+This command is used to set diplay format of sampling point, which is VECTors (vector display), DOTS
+(direct display).
+
+Return format:
+Query returns { VECTors | DOTS }.
+
+For example:
+:DISPlay:FORMat VECT
+
+Set diplay format of sampling point to VECTors.
+
+:DISPlay:FORMat
+
+Query returns VECTors.
+
+Command format:
+:DISPlay:GRID {FULL|HALF|CROSS|NONE}
+:DISPlay:GRID?
+
+Functional description:
+This command is used to set the gridding display mode on the screen.
+
+Return format:
+Query returns {FULL|HALF|CROSS|NONE}.
+
+For example:
+:DISPlay:GRID CROSS
+Set to display cross coordinate line and not display scale division.
+:DISPlay:GRID?
+
+Query returns CROSS.
+
+Command format:
+:DISPlay:GRID:BRIGhtness
+
+<count>
+
+:DISPlay:GRID:BRIGhtness?
+Functional description:
+This command is used to set the gridding brightness, <count> takes value from 1~100, the larger the number,
+the brighter the grid.
+
+Return format:
+Query returns the current gridding brightness.
+
+For example:
+:DISPlay:GRID:BRIGhtness 50
+
+Set the gridding brightness to 50.
+:DISPlay:GRID:BRIGhtness?
+
+Query returns 50.
+
+Command format:
+:DISPlay:GRAD:TIME
+
+{MINimum|50ms|100ms|200ms|500ms|1s|2s|5s|10s|20s|INFinite}
+
+:DISPlay:GRAD:TIME?
+Functional description:
+This command is used to set the persistence time.
+
+Return format:
+Query returns {MINimum|50ms|100ms|200ms|500ms|1s|2s|5s|10s|20s|INFinite}.
+
+For example:
+:DISPlay:GRAD:TIME 50ms
+
+Set the persistence time to 50ms.
+
+:DISPlay:GRAD:TIME?
+
+Query returns 50ms.
+
+Command format:
+:DISPlay:COLOR { {1|ON} | {0|OFF} }
+:DISPlay:COLOR?
+
+Functional description:
+This command is used to turn on/off color temperature display.
+
+Return format:
+Query returns 1 or 0, it respectively represents ON or OFF.
+
+For example:
+:DISPlay:COLOR ON
+
+Turn on color display.
+
+:DISPlay:COLOR?
+
+Query returns 1, it represents color display is turned on.
+
+Command format:
+:DISPlay:COLOR:INVERt { {1|ON} | {0|OFF} }
+:DISPlay:COLOR:INVERt?
+
+Functional description:
+This command is used to turn on/off inverse color.
+
+Return format:
+Query returns 1 or 0, it represents ON or OFF separately.
+
+For example:
+:DISPlay:COLOR:INVERt ON
+
+Turn on inverse color.
+
+:DISPlay:COLOR:INVERt?
+
+Query returns 1, it represents inverse color display is turned on.
+
+Command format:
+:DISPlay:WAVE:BRIGhtness
+
+<count>
+
+:DISPlay:WAVE:BRIGhtness?
+Functional description:
+This command is used to set waveform brightness, <count> takes value from 1~100, larger the number, the
+brighter the waveform.
+
+Return format:
+Query returns the current waveform brightness.
+
+For example:
+:DISPlay:WAVE:BRIGhtness 50
+
+Set waveform brightness to 50.
+
+:DISPlay:WAVE:BRIGhtness?
+
+Query returns 50.
+
+Command format:
+:DISPlay:CLEar
+
+Functional description:
+This command is used to clear and refresh the waveform on the screen. If there is reference waveform,
+then clear and refresh the reference waveform.
+
+Command format:
+:DISPlay:TYPE {XY12|XY13|XY14| XY23|XY24|XY34|YT}
+:DISPlay:TYPE?
+
+Functional description:
+This command is used to set timebase display type to XY12 (X-Y mode: amplitude value of channel 1 display
+on the horizontal axis, amplitude value of channel 2 display on the vertical axis; type XY13|XY14|
+XY23|XY24|XY34 as above); YT (YT mode: display the relative relation of vertical voltage and horizontal time).
+
+Return format:
+Query returns {XY12|XY13|XY14| XY23|XY24|XY34|YT}.
+
+For example:
+:DISP:TYPE YT
+
+Set timebase format to YT mode.
+
+:DISP:TYPE?
+
+Query returns YT.
+
+WAVeform Command
+This command is used to read the waveform data and relative parameter on the screen of the oscilloscope.
+
+Command format:
+:WAVeform:MODE
+
+{NORMal | RAW}
+
+:WAVeform:MODE?
+Functional description:
+NORMal: Read the current waveform data, the count of waveform data is fixed count.
+RAW: Read the waveform data from internal storage, the count of waveform data is related to storage
+depth.
+Note: This instruction resets the start, cut-off and waveform point. Data in internal storage can be read
+only the oscilloscope in stop status. This instruction is invalid in MATH channel.
+Return format:
+Query returns {NORMal | RAW}.
+
+For example:
+:WAVeform:MODE RAW
+
+Set the read mode of waveform data to RAW.
+
+:WAVeform:MODE?
+
+Query returns RAW.
+
+Command format:
+:WAVeform:FORMat { WORD | BYTE | ASCII }
+:WAVeform:FORMat?
+
+Functional description:
+The default waveform data format is AD waveform point data
+BYTE: Return AD data, a waveform data takes a byte (that is 8 bits).
+WORD: Return AD data, a waveform data takes two bytes (that is 16 bits), low 8 bits is valid, high 8 bits is
+0.
+ASCII: Return waveform returns the actual voltage value of each waveform point in scientific notation, and
+each voltage value is separated by commas. It is conform with Appendix 2:IEEE 488.2 binary data format.
+For example #412342.00000E+01,2.20000E+01, 2.30000E+01..........\n.
+
+Return format:
+Query returns { WORD | BYTE | ASCII }.
+
+For example:
+:WAVeform:FORMat BYTE
+
+Return format of waveform AD data is single byte mode.
+
+:WAVeform:FORMat?
+
+Query returns BYT.
+
+Command format:
+:WAVeform:STARt
+
+<start>
+
+:WAVeform:STARt?
+Functional description:
+This command is used to set or query the start position of waveform data reading, <start> integer data type.
+NORMal: 1~1400.
+RAW: 1 to the maximum storage depth point.
+
+Return format:
+Query returns the start position.
+
+For example:
+:WAVeform:STARt 200
+
+Set the start position of waveform data reading to 200.
+
+:WAVeform:STARt?
+
+Query returns 200.
+
+Command format:
+:WAVeform:STOP
+
+<stop>
+
+:WAVeform:STOP?
+Functional description:
+This command is used to set or query the cut-off position of waveform data reading, < stop> is integer data
+type.
+NORMal:< stop> range is 1~1400.
+RAW:< stop> range is 1 to the maximum storage depth point.
+
+Return format:
+Query returns the cut-off position.
+
+For example:
+:WAVeform:STOP 400
+
+Set the end point of waveform data reading to 400.
+
+:WAVeform:STOP?
+
+Query returns 400.
+
+Command format:
+:WAVeform:SOURce {CHANnel<n>|MATH |<Dx>}
+:WAVeform:SOURce?
+
+Functional description:
+This command is used to set the signal source of the currently queried waveform data. If the command
+does not send, it indicates that query the waveform data of the current channel.
+<Dx>: {D0|D1|D2|D3|D4|D5|D6|D7|D8|D9|D10|D11|D12|D13|D14|D15}.
+If channel source sets to MATH, it can only read the waveform data in the screen.
+If channel source sets to digital, query command :WAVeform:DATA? returns waveform data with the fixed
+BYTE format. If read the waveform data in the screen, then return the signal status of the current selected
+channel, a waveform takes two bytes (16 bits). If read the waveform data from memory, then return the
+signal status of the current channel source in the channel group, two bytes (16 bits) represents the status
+of a group of digital channel signal.
+
+Return format:
+Query returns { CHANnel1 | CHANnel2 | CHANnel3 | CHANnel4 | MATH |<Dx>}.
+
+For example:
+:WAVeform:SOURce CHAN1
+Set the signal source of waveform data to be queried as CH1.
+:WAVeform:SOURce?
+
+Query returns CHANnel1.
+
+Command format:
+:WAVeform:POINts
+
+<points>
+
+:WAVeform:POINts?
+Functional description:
+This command is used to set the waveform point which need to returned, the default value is 0.
+
+Return format:
+Query returns the waveform point need to be returned.
+
+For example:
+:WAVeform:POINts 120
+
+Set returned waveform point to 120.
+
+:WAVeform:POINts?
+
+Query returns 120.
+Command format:
+:WAVeform:DATA?
+Functional description:
+
+This command is used to read the waveform data from the specified data source.
+Return format:
+
+WAVeform:POINts the specified quantity of waveform data. Waveform data source is related to: WAVeform:SOURce.
+Data format is related to WAVeform:FORMat. Returned format is conform with _.
+
+Notes: If channel source sets to digital channel, query returns the waveform data with the fixed WORD format.
+If read the waveform data in the screen, then return the signal status of the current selected channel, a
+waveform takes two bytes (16 bits). If read the waveform data from memory, then return the signal status of
+the current channel source in the channel group, two bytes (16 bits) represents the status of a group of digital
+channel signal.
+For example:
+
+The instructions to obtain the waveform data for the specified data source are executed in the following
+order.
+- Obtain screen waveform data flow
+
+:WAVeform:SOURce CHAN1
+Set singal source of query waveform data to be queried to channel 1.
+:WAVeform:MODE NORMal
+Set to read waveform data display on the screen.
+:WAVeform:FORMat BYTE
+Return format of waveform data is AD single byte mode.
+:WAVeform:DATA?
+Acquire waveform data.
+- Obtain internal waveform data flow, this flow can only valid in stop status.
+
+:WAVeform:SOURce CHAN1
+Set singal source of query waveform data to be queried to channel 1.
+:WAVeform:MODE RAW
+Set to read interal storage waveform data.
+:WAVeform:FORMat BYTE
+Return format of waveform data is AD single byte mode.
+:WAVeform:POINts 5000
+Reading internal waveform point is 5000.
+Cycle reading internal waveform data.
+{
+:WAVeform:DATA?
+Acquire a piece of waveform data in internal storage.
+:WAVeform:START?
+Start position of waveform data reading, -1 represents the last point.
+}
+Explanation: when reading internal data in batch, the read back data of each time is only the data of an area
+in the memory, and the waveform data between two adjacent pieces is continuous. Each piece of data
+conforms to
+
+Appendix 2:IEEE 488.2 binary data format.
+
+Command format:
+:WAVeform:PREamble?
+
+Functional description:
+Query returns the waveform configuration parameter of the current system.
+
+Return format:
+Query returns separated by comma ",".
+Return data format: Format, Type, Points, Count, Xinc, Xor, Xref, Yinc, Yor, Yref.
+Format: BYTE (0), WORD (1), ASCII (2).
+Type: NORMAL (0), PEAK (1), AVER (2), ENVelope (3), HRESolution (4).
+Points: Waveform data point need to be returned.
+Count: As average time in average sampling, as 1 in other mode.
+Xinc: The time difference between in two point of waveform data source in X direction.
+Xor: The relative time of trigger point.
+Xref: X reference.
+Yinc: Unit of voltage in Y direction.
+Yor: Y direction relative to Zero position of YREF.
+Yref: Reference value in Y direction, channel zero level ADC value.
+
+For example:
+:WAVeform:PREamble?
+Return 1,0,0,1,8.000e-009,-6.000e-006,0,4.000e-002,0.000e000,100
+
+Command format:
+:WAVeform:XINCrement?
+
+Functional description:
+This command is used to query time interval between two adjacent points of the currently selected channel
+source in X direction.
+Returned value is related to the current data reading mode.
+In NORMal mode, XINCrement=TimeScale/waveform point of time scale in horizontal poistion (50).
+In RAW mode, XINCrement=1/SampleRate
+
+Return format:
+Query returns number of timebase, unit is s.
+
+For example:
+:WAV:XINC?
+
+Query returns 3.000e-003.
+
+Command format:
+:WAVeform:XORigin?
+Functional description:
+This command is used to query the start time of waveform data of the currently selected channel source in
+X direction.
+Returned value is related to the current data reading mode, time of trigger point is zero, before the trigger
+point is negative.
+In NORMal mode, return start time of waveform data displayed on the screen: XORigin = -1*TimeScale*7
+In RAW mode, return start time of waveform data in internal storage, XORigin = -1*
+(SamplePoints/SampleRate)/2
+
+Return format:
+Query returns time value, unit is s.
+
+For example:
+:WAV:XOR?
+
+Query returns 3.000e-002.
+
+Command format:
+:WAVeform:XREFerence?
+
+Functional description:
+This command is used to query the reference time benchmark of waveform point of the currently selected
+channel source in X direction, it's always zero.
+
+Return format:
+Query reference time benchmark, query returns 0.
+
+For example:
+:WAV:XREF?
+
+Query returns 0.
+
+Command format:
+:WAVeform:YINCrement?
+
+Functional description:
+This command is used to query the unit of voltage of current selected channel source in Y direction, unit
+is the same with the current amplitude unit.
+Returned value is related to the current data readinging mode.
+YINCrement = VerticalScale/ waveform point of amplitude scale in vertical position (25)
+
+Return format:
+Query returns unit voltage value in Y direction.
+
+For example:
+:WAV:YINC?
+
+Query returns 2.000e000.
+
+Command format:
+:WAVeform:YORigin?
+
+Functional description:
+This command is used to query the currently selected channel source in Y direction relative to vertical
+displacement of the vertical reference position.
+Returned value is related to the current data reading mode, up is positive and down is negative with the reference as the base.
+YORigin = VerticalOffset/YINCrement
+Return format:
+Query returns the vertical displacement, it is integer type.
+
+For example:
+:WAV:YOR?
+
+
+Query returns 0.
+
+Command format:
+:WAVeform:YREFerence?
+
+Functional description:
+This command is used to query the vertical reference position of the current selected channel source in Y
+direction, and ADC value of channel zero level.
+Returned value is related to the current data reading mode: YREFerence fixed as 128
+
+Return format:
+Query returns the reference position, it is integer type.
+
+For example:
+:WAV:YREF?
+
+Query returns 128.
+
+Command format:
+:AWG:CHANnel<n>:OUTPut
+
+{{1 | ON} | {0 | OFF}}
+
+:AWG:CHANnel<n>:OUTPut?
+Functional description:
+This command is used to turn on/off the specified channel output.
+<n>: channel number, n takes value as 1 or 2.
+
+Return format:
+Query returns the output status of the specified channel. 0 represents OFF, 1 represents ON.
+
+For example:
+:AWG:CHANnel1:OUTPut ON
+
+Turn on channel 1 output.
+
+:AWG:CHANnel1:OUTPut?
+
+Query returns 1.
+
+Command format:
+:AWG:CHANnel<n>:LOAD
+
+<resistance>
+
+:AWG:CHANnel<n>:LOAD?
+Functional description:
+This command is used to set the specified channel output load.
+<resistance> represents load resistance value, unit is Ohm.
+<n>: channel number, n takes value as 1 or 2.
+Note: Resistance value take from 1~10000 and 10000 is relative to high resistance.
+
+Return format:
+Query returns the load resistance value of the specified channel in scientific notation.
+
+For example:
+:AWG:CHANnel1:LOAD 50
+
+Set channel 1 output load is 50 Ohm.
+
+:AWG:CHANnel1:LOAD?
+
+Query returns 50e+0.
+
+Command format:
+:AWG:CHANnel<n>:LIMit:ENABle
+
+{{1 | ON} | {0 | OFF}}
+
+:AWG:CHANnel<n>:LIMit:ENABle?
+Functional description:
+This command is used to turn on/off the amplitude limit of the specified channel.
+<n>: channel number, n takes value as 1 or 2.
+
+Return format:
+Query returns the amplitude limit of the specified channel.
+
+For example:
+:AWG:CHANnel1:LIMit:ENABle ON
+
+Tutn on the amplitude limit of channel 1.
+
+:AWG:CHANnel1:LIMit:ENABle?
+
+Query returns 1.
+
+Command format:
+:AWG:CHANnel<n>:LIMit:LOWer
+
+<voltage>
+
+:AWG:CHANnel<n>:LIMit:LOWer?
+Functional description:
+This command is used to set the amplitude lower limit of the specified channel.
+<voltage> represents voltahe, unit is assigned by the current channel.
+<n>: channel number, n takes value as 1 or 2.
+
+Return format:
+Query returns the amplitude lower limit of the specified channel in scientific notation.
+
+For example:
+:AWG:CHANnel1:LIMit:LOWer 2
+
+Set the amplitude lower limit of channel 1 to 2 V.
+
+:AWG:CHANnel1:LIMit:LOWer?
+
+Query returns 2e+0.
+
+Command format:
+:AWG:CHANnel<n>:LIMit:UPPer
+
+<voltage>
+
+:AWG:CHANnel<n>:LIMit:UPPer?
+Functional description:
+This command is used to set the amplitude upper limit of the specified channel.
+<voltage> represents voltahe, unit is assigned by the current channel.
+<n>: channel number, n takes value as 1 or 2.
+
+Return format:
+Query returns the amplitude upper limit of the specified channel in scientific notation.
+
+For example:
+:AWG:CHANnel1:LIMit:UPPer 2
+
+Set the amplitude upper limit of channel 1 to 2 V.
+
+:AWG:CHANnel1:LIMit:UPPer?
+
+Query returns 2e+0.
+
+Command format:
+:AWG:CHANnel<n>:AMPLitude:UNIT {VPP | VRMS | DBM}
+:AWG:CHANnel<n>:AMPLitude:UNIT?
+
+Functional description:
+This command is used to set output amplitude unit of the specified channel.
+<n>: channel number, n takes value as 1 or 2.
+
+Return format:
+Query returns output amplitude unit of the specified channel
+
+For example:
+:AWG:CHANnel1:AMPLitude:UNIT VPP
+Set output amplitude unit of channel 1 to VVP.
+:AWG:CHANnel1:AMPLitude:UNIT?
+
+Query returns VPP.
+
+Command format:
+:AWG:CHANnel<n>:MODe {BASE | MODulate}
+:AWG:CHANnel<n>:MODe?
+
+Functional description:
+This command is used to set the signal type of the specified channel. BASE represents fundamental wave
+mode. MODulate represents modulating mode.
+<n>: channel number, n takes value as 1 or 2.
+
+Return format:
+Query returns the signal type of the specified channel.
+
+For example:
+:AWG:CHANnel1:MODe BASE
+Set channel 1 signal output in fundamental wave mode.
+:AWG:CHANnel1:MODe?
+
+Query returns BASE.
+
+Command format:
+:AWG:CHANnel<n>:BASE:WAVe
+
+{ SINe | SQUare | PULSe | RAMP | ARB | NOISe | DC }
+
+:AWG:CHANnel<n>:BASE:WAVe?
+Functional description:
+This command is used to set the fundamental wave type of the specified channel, which is sinewave,
+square wave, pulse wave, triangle wave, arbritary wave, noise wave and DC.
+<n>: channel number, n takes value as 1 or 2.
+
+Return format:
+Query returns the fundamental wave type of the specified channel.
+
+For example:
+:AWG:CHANnel1:BASE:WAVe SINe
+Set the fundamental wave type of channel 1 to sibe wave.
+:AWG:CHANnel1:BASE:WAVe?
+
+Query returns SINe.
+
+Command format:
+:AWG:CHANnel<n>:BASE:FREQuency <freq>
+:AWG:CHANnel<n>:BASE:FREQuency?
+
+Functional description:
+This command is used to set output frequency of the specified channel.
+<freq> represents frequency value, unit is Hz. (1e-6s ~ the currently maximum allowed frequency)
+<n>: channel number, n takes value as 1 or 2.
+
+Return format:
+Query returns output frequency of the specified channel in scientific notation.
+
+For example:
+:AWG:CHANnel1:BASE:FREQuency 2000
+Set output frequency of channel 1 to 2 kHz.
+:AWG:CHANnel1:BASE:FREQuency?
+
+Query returns 2e+3.
+
+Command format:
+:AWG:CHANnel<n>:BASE:AMPLitude <amp>
+:AWG:CHANnel<n>:BASE:AMPLitude?
+
+Functional description:
+
+This command is used to set output amplitude of the specified channel.
+<amp> represents voltage, unit is assigned by the current channel. (1mVpp ~ maximum value of output
+under the current load)
+If the current unit is VPP, then the maximum value under the current load = the current load *20/(50+ the
+current load)
+<n>: channel number, n takes value as 1 or 2.
+Return format:
+Query returns output amplitude of the specified channel in scientific notation.
+
+For example:
+:AWG:CHANnel1:BASE:AMPLitude 2
+
+Set output amplitude of channel 1 to 2 V.
+
+:AWG:CHANnel1:BASE:AMPLitude?
+
+Query returns 2e+0.
+
+Command format:
+:AWG:CHANnel<n>:BASE:PERiod
+
+<period>
+
+:AWG:CHANnel<n>:BASE:PERiod?
+Functional description:
+This command is used to set output period of the specified channel.
+<period> represents period, unit is s.
+If it is sine wave, the range is the current allowed maximum time ~ 1e3s.
+<n>: channel number, n takes value as 1 or 2.
+
+Return format:
+Query returns the amplitude upper limit of the specified channel in scientific notation.
+
+For example:
+:AWG:CHANnel1:BASE:PERiod 0.002
+
+Set output period of channel 1 to 2ms.
+
+:AWG:CHANnel1:BASE:PERiod?
+
+Query returns 2e-3.
+
+Command format:
+:AWG:CHANnel<n>:BASE:PHASe
+
+<phase>
+
+:AWG:CHANnel<n>:BASE:PHAse?
+Functional description:
+This command is used to set output phase of the specified channel.
+<phase> represents phase, unit is degrees. The range is -360~360.
+<n>: channel number, n takes value as 1 or 2.
+
+Return format:
+Query returns output phase of the specified channel.
+
+For example:
+:AWG:CHANnel1:BASE:PHAse 20
+
+Set output phase of channel 1 to 20 degrees.
+
+:AWG:CHANnel1:BASE:PHAse?
+
+Query returns 20.
+
+Command format:
+:AWG:CHANnel<n>:BASE:OFFSet
+
+<voltage>
+
+:AWG:CHANnel<n>:BASE:OFFSet?
+Functional description:
+This command is used to set DC offset of the specified channel.
+<voltage> represents voltage, unit is V. The range is 0~ + or - the maximum DC under the current load.
+The maximum DC under the current load = the current load *10/(50+ the current load) - the current AC
+minimum value /2;
+AC minimum value is 2mVpp, take 0 in DC mode.
+<n>: channel number, n takes value as 1 or 2.
+
+Return format:
+Query returns DC offset of the specified channel in scientific notation.
+
+For example:
+:AWG:CHANnel1:BASE:OFFSet 2
+
+Set DC offset of channel 1 to 2 V.
+
+:AWG:CHANnel1:BASE:OFFSet?
+
+Query returns 2e+0.
+
+Command format:
+:AWG:CHANnel<n>:BASE:HIGH
+
+<voltage>
+
+:AWG:CHANnel<n>:BASE:HIGH?
+Functional description:
+This command is used to set output high value of the specified channel signal.
+<voltage> represents voltage, unit is assigned by the current channel.
+<n>: channel number, n takes value as 1 or 2.
+
+Return format:
+Query returns output high value of the specified channel signal in scientific notation.
+
+For example:
+:AWG:CHANnel1:BASE:HIGH 2
+
+Set output high value of channel 1 signal to 2 V.
+
+:AWG:CHANnel1:BASE:HIGH?
+
+Query returns 2e+0.
+
+Command format:
+:AWG:CHANnel<n>:BASE:LOW
+
+<voltage>
+
+:AWG:CHANnel<n>:BASE:LOW?
+Functional description:
+This command is used to set output low level of the specified channel signal.
+
+<voltage> represents voltage, unit is assigned by the current channel.
+<n>: channel number, n takes value as 1 or 2.
+Return format:
+Query returns output low level of the specified channel signal in scientific notation.
+
+For example:
+:AWG:CHANnel1:BASE:LOW 2
+
+Set output low value of channel 1 signal to 2 V.
+
+:AWG:CHANnel1:BASE:LOW?
+
+Query returns 2e+0.
+
+Command format:
+:AWG:CHANnel<n>:BASE:DUTY
+
+<duty>
+
+:AWG:CHANnel<n>:BASE:DUTY?
+Functional description:
+This command is used to set output duty cycle of the specified channel signal.
+<duty> represents duty cycle, unit is %. The range is 0~100.
+<n>: channel number, n takes value as 1 or 2.
+
+Return format:
+Query returns output duty cycle of the specified channel signal.
+
+For example:
+:AWG:CHANnel1:BASE:DUTY 20
+Set output duty cycle of channel 1 signal to 20%.
+:AWG:CHANnel1:BASE:DUTY?
+
+Query returns 20.
+
+Command format:
+:AWG:CHANnel<n>:RAMP:SYMMetry
+
+<symmetry>
+
+:AWG:CHANnel<n>:RAMP:SYMMetry?
+Functional description:
+This command is used to set output symmetry degree of the specified channel ramp signal.
+< symmetry > represents symmetry degree, unit is %. The range is 0~100.
+<n>: channel number, n takes value as 1 or 2.
+
+Return format:
+Query returns output symmetry degree of the specified ramp signal.
+
+For example:
+:AWG:CHANnel1:RAMP:SYMMetry 20
+Set symmetry degree of channel 1 ramp signal to 20%.
+:AWG:CHANnel1:RAMP:SYMMetry?
+
+Query returns 20.
+
+Command format:
+:AWG:CHANnel<n>:PULSe:RISe
+
+<width>
+
+:AWG:CHANnel<n>:PULSe:RISe?
+Functional description:
+This command is used to set output rising edge pulse width of the specified channel signal pulse wave.
+<width> represents pulse width, unit is s.
+<n>: channel number, n takes value as 1 or 2.
+
+Return format:
+Query returns output rising edge pulse width of the specified channel signal pulse wave in scietnfic
+notation.
+
+For example:
+:AWG:CHANnel1:PULSe:RISe 0.002
+
+Set rising edge pulse width of channel 1 to 2ms.
+
+:AWG:CHANnel1:PULSe:RISe?
+
+Query returns 2e-3.
+
+Command format:
+:AWG:CHANnel<n>:PULSe:FALL
+
+<width>
+
+:AWG:CHANnel<n>:PULSe:FALL?
+Functional description:
+This command is used to set output falling edge pulse width of the specified channel signal pulse wave.
+<width> represents pulse width, unit is s.
+<n>: channel number, n takes value as 1 or 2.
+
+Return format:
+Query returns output falling edge pulse width of the specified channel signal pulse wave in scientific
+notation.
+
+For example:
+:AWG:CHANnel1:PULSe:FALL 0.002
+Set falling edge pulse width of channel 1 to 2ms.
+:AWG:CHANnel1:PULSe:FALL?
+
+Query returns 2e-3.
+
+Command format:
+:AWG:CHANnel<n>:MODulate { AM | FM }
+:AWG:CHANnel<n>:MODulate?
+
+Functional description:
+This command is used to set modulating type of the specified channel, which is AM
+
+(modulating
+
+amplitude), FM (modulating frequency)
+<n>: channel number, n takes value as 1 or 2.
+Return format:
+Query returns modulating type of the specified channel.
+
+For example:
+:AWG:CHANnel1:MODulate AM
+
+Set modulating type of channel 1 to AM.
+
+:AWG:CHANnel1:MODulate?
+
+Query returns AM.
+Command format:
+:AWG:CHANnel<n>:MODulate:WAVe {SINe|SQUare|UPRamp|DNRamp|ARB|NOISe}
+:AWG:CHANnel<n>:MODulate:WAVe?
+
+Functional description:
+This command is used to set modulating carrier wave type of the specified channel signal, which is sine
+wave, square wave, upper-triangle, down-triangle, arbitrary wave and noise wave.
+<n>: channel number, n takes value as 1 or 2.
+
+Return format:
+Query returns modulating signal carrier wave type of the specified channel signal.
+
+For example:
+:AWG:CHANnel1:MODulate:WAVe SINe
+Set modulating carrier wave type of channel 1 signal to sine wave.
+:AWG:CHANnel1:MODulate:WAVe?
+
+Query returns SINe.
+
+Command format:
+:AWG:CHANnel<n>:MODulate:FREQuency <freq>
+:AWG:CHANnel<n>:MODulate:FREQuency?
+
+Functional description:
+This command is used to set modulating frequency of the specified channel signal.
+<freq> represents frequency, unit is Hz.
+<n>: channel number, n takes value as 1 or 2.
+
+Return format:
+Query returns modulating frequency of the specified channel signal in scientific notation.
+
+For example:
+:AWG:CHANnel1:MODulate:FREQuency 2000
+Set modulating frequency of channel 1 signal to 2 kHz.
+:AWG:CHANnel1:MODulate:FREQuency?
+
+Query returns 2e+3.
+
+Command format:
+:AWG:CHANnel<n>:AM:MODulate:DEPTh <depth>
+:AWG:CHANnel<n>:AM:MODulate:DEPTh?
+
+Functional description:
+This command is used to set AM modulating depth of the specified channel.
+<depth> represents modulating depth, unit is %. 0% ~ 100%, AM modulating depth is 0% ~ 120%.
+<n>: channel number, n takes value as 1 or 2.
+
+Return format:
+Query returns modulating depth of the specified channel.
+
+For example:
+:AWG:CHANnel1:AM:MODulate:DEPTh 50
+Set modulating depth of channel 1 to 50%.
+:AWG:CHANnel1:AM:MODulate:DEPTh?
+
+Query returns 50.
+
+Command format:
+:AWG:CHANnel<n>:FM:FREQuency:DEV <freq>
+:AWG:CHANnel<n>:FM:FREQuency:DEV?
+
+Functional description:
+This command is used to set frequency deviation of the specified channel FM.
+<freq> represents frequency deviation, unit is Hz. 0Hz ~ the current carrier wave frequency.
+<n>: channel number, n takes value as 1 or 2.
+
+Return format:
+Query returns frequency deviation of the specified channel in scientific notation.
+
+For example:
+:AWG:CHANnel<n>:FM:FREQuency:DEV 2000
+Set frequency deviation of channel 1 to 2 kHz.
+:AWG:CHANnel<n>:FM:FREQuency:DEV?
+
+Query returns 2e+3.
+
+Command format:
+:AWG:CHANnel<n>:ARB:SOURce { INTernal|EXTernal }
+:AWG:CHANnel<n>:ARB:SOURce?
+
+Functional description:
+This command is used to set arbitrary wave source of the specified channel, which divided into internal and
+external.
+<n>: channel number, n takes value as 1 or 2.
+
+Return format:
+Query returns arbitrary wave source of the specified channel.
+
+For example:
+:AWG:CHANnel1:ARB:SOURce INTernal
+Set arbitrary wave source of channel 1 to internal.
+:AWG:CHANnel1:ARB:SOURce?
+
+Query returns INTernal.
+
+Command format:
+:AWG:CHANnel<n>:ARB:INDex <index>
+:AWG:CHANnel<n>:ARB:INDex?
+
+Functional description:
+
+This command is used to set arbitrary wave sequence number stored in the specified channel loading signal
+source.
+<index > represents arbitrary wave sequence number.
+<n>: channel number, n takes value as 1 or 2.
+Return format:
+Query returns arbitrary wave sequence number of the specified channel.
+
+For example:
+:AWG:CHANnel1:ARB:IND 2
+Set the second arbitrary wave stored in channel 1 loading signal source.
+:AWG:CHANnel1:ARB:IND?
+
+Query returns 2.
+
+Command format:
+:AWG:CHANnel<n>:ARB <filename>
+:AWG:CHANnel<n>:ARB?
+
+Functional description:
+This command is used to set the arbitrary wave file name saved in the specified channel loading signal
+source.
+<n>: channel number, n takes value as 1 or 2.
+<filename> represents the file name, the name must be character string data type with double quotation
+marks, such as "test.bsv".
+
+Return format:
+Query returns the arbitrary wave file name of the specified channel.
+
+For example:
+:AWG:CHANnel1:ARB "test.bsv"
+Set the second arbitrary wave stored in channel 1 loading signal source.
+:AWG:CHANnel1:ARB?
+
+Query returns test.bsv
+
+Command format:
+:AWG:CHANnel<n>:ARB:SOURce { INTernal|EXTernal }
+:AWG:CHANnel<n>:ARB:SOURce?
+
+Functional description:
+This command is used to set modulating arbritrary wave source of the specified channel, which divided into
+internal and external.
+<n>: channel number, n takes value as 1 or 2.
+
+Return format:
+Query returns the arbitrary wave source of the specified channel.
+
+For example:
+:AWG:CHANnel1:ARB:SOURce INTernal
+Set channel 1 arbitrary wave source to internal.
+:AWG:CHANnel1:ARB:SOURce?
+
+Query returns INTernal
+
+Command format:
+:AWG:CHANnel<n>:ARB:INDex <index >
+:AWG:CHANnel<n>:ARB:INDex?
+
+Functional description:
+This command is used to set modulating arbitrary wave sequency number stored in the specified channel
+loading signal source.
+<index > represents modulating arbitrary wave sequency number.
+<n>: channel number, n takes value as 1 or 2.
+
+Return format:
+Query returns modulating arbitrary wave sequency number of the specified channel.
+
+For example:
+:AWG:CHANnel1:ARB:IND 2
+Set the second arbitrary wave stored in channel 1 loading signal source.
+:AWG:CHANnel1:ARB:IND?
+
+Query returns 2.
+
+Command format:
+:AWG:CHANnel<n>:ARB <filename>
+:AWG:CHANnel<n>:ARB?
+
+Functional description:
+This command is used to set modulating arbitrary wave file name saved in the specified channel loading
+signal source.
+<n>: channel number, n takes value as 1 or 2.
+<filename> represents the file name, the name must be character string data type with double quotation
+marks, such as "test.bsv".
+
+Return format:
+Query returns modulating arbitrary wave file name of the specified channel.
+
+For example:
+:AWG:CHANnel1:ARB "test.bsv"
+Set the second arbitrary wave stored in channel 1 loading signal source.
+:AWG:CHANnel1:ARB?
+
+Query returns test.bsv.
+
+Command format:
+:AWG:CHANnel<n>:ARB:PLAYmode {{1 | ON} | {0 | OFF}}
+:AWG:CHANnel<n>:ARB:PLAYmode?
+
+Functional description:
+
+This command is used to set arbitrary wave play mode switch of the specified channel.
+ON represents output with original data; OFF represents it can output by extract point.
+<n>: channel number, n takes value as 1 or 2.
+Return format:
+Query returns arbitrary wave play mode switch status of the specified channel. 0 represents OFF, 1
+represents ON.
+
+For example:
+:AWG:CHANnel1:ARB:PLAYmode ON
+Set channel 1 arbitray wave play with original data.
+:AWG:CHANnel1:ARB:PLAYmode?
+
+Query returns 1.
+
+WARB Command
+This command is used to write arbitrary wave file instruction, which including write configuration of fundamental
+arbitrary wave and modulating arbitrary wave.
+
+Command format:
+:AWG:WARB<n>:MODulate <arb file>
+
+Functional description:
+This command is used to write modulating arbitrary wave, the maximum wave data is 8k points. Send this
+instruction first and then send arbitrary wave file data to signal source.
+<arb file> represents arbitrary wave data. This instruction is only support .bsv format data.
+
+For example:
+:AWG:WARB1:MODulate
+
+Write channel 1 modulating arbitrary wave file.
+
+Command format:
+:AWG:WARB<n>:CARRier <arb file>
+
+Functional description:
+This command is used to write fundamental arbitrary wave, the maximum wave data is 8k points. Send this
+instruction first and then send arbitrary wave file data to signal source.
+<arb file> represents arbitrary wave data. This instruction is only support .bsv format data.
+
+For example:
+:AWG:WARB1:CARRier
+
+Write channel 1 fundamental arbitrary wave file.
+
+LA Command
+This command is used to operate digital channel.
+
+Command format:
+:LA:STATe { {1|ON} | {0|OFF} }
+:LA:STATe?
+
+Functional description:
+This command is used to turn on/off LA function or query LA function status.
+
+Return format:
+Query returns 1 or 0, it repectively represents ON or OFF.
+
+For example:
+:LA:STATe ON
+
+Turn on LA function.
+
+:LA:STATe?
+
+Query returns 1.
+
+Command format:
+:LA:ACTive {<Dx> | CHANnel1 | CHANnel2 | OFF}
+:LA:ACTive?
+
+Functional description:
+This command is used to set or query the currently active channel or channel group.
+<Dx>:{D0|D1|D2|D3|D4|D5|D6|D7|D8|D9|D10|D11|D12|D13|D14|D15}.
+
+Return format:
+Query returns the currently active channel.
+
+For example:
+:LA:ACTive D7
+
+Set the currently active channel to D3.
+
+:LA:ACTive?
+
+Query returns D3.
+
+Command format:
+:LA:AUTOsort { {1|ON} | {0|OFF} }
+:LA:AUTOsort?
+
+Functional description:
+Set the automatic arrange of the opened channel waveform on the screen.
+OFF: Waveform on the screen is D0-D15 from top to bottom;
+ON: Waveform on the screen is D15-D0 from top to bottom.
+
+Return format:
+Query returns 1 or 0.
+
+For example:
+:LA:AUTOsort ON
+
+Waveform on the screen is D15-D0 from top to bottom.
+
+:LA:AUTOsort?
+
+Query returns 1.
+
+Command format:
+:LA:DIGital<n>:DISPlay { {1|ON} | {0|OFF} }
+:LA:DIGital<n>:DISPlay?
+
+Functional description:
+This command is used to turn on/off the specified digital channel or query the status of the specified digital
+channel.
+<n>: integer digit 1~16,
+it represents {D0|D1|D2|D3|D4|D5|D6|D7|D8|D9|D10|D11|D12|D13|D14|D15}.
+It has 16 digital channels.
+
+Return format:
+Query returns 1 or 0.
+
+For example:
+:LA:DIGital4:DISPlay ON
+
+Turn on D3.
+
+:LA:DIGital4:DISPlay?
+
+Query returns 1.
+
+Command format:
+:LA:DIGital<n>:POSition <position>
+:LA:DIGital<n>:POSition?
+
+Functional description:
+This command is used to set or query the display position of the specified digital channel waveform on the
+screen. It's only valid when the specified digital channel is opened.
+<n>: integer digit 1~16,
+it represents {D0|D1|D2|D3|D4|D5|D6|D7|D8|D9|D10|D11|D12|D13|D14|D15}.
+<position>: integer
+The waveform display mode is small: 0 -31.
+The waveform display mode is medium: 0 -15.
+The waveform display mode is large: 0 -7.
+
+Return format:
+Query returns integer among 0-31, 0-15 or 0-7.
+
+For example:
+:LA:DIGital3:POSition 6
+
+Set the display position of D4 to 6.
+
+:LA:DIGital3:POSition?
+
+Query returns 6.
+
+Command format:
+:LA:DIGital<n>:LABel <label>
+:LA:DIGital<n>:LABel?
+
+Functional description:
+
+This command is used to set or query the label of the specified digital channel.
+<n>: integer digit 1~16,
+it represents {D0|D1|D2|D3|D4|D5|D6|D7|D8|D9|D10|D11|D12|D13|D14|D15}.
+<label>: ASCII character string, which includes English letter and number or it can includes several symbols.
+Return format:
+Query returns the label of the specified digital channel in ASCII character string format.
+
+For example:
+:LA:DIGital3:LABel "ACK"
+
+Set the label of D4 to ACK.
+
+:LA:DIGital3:LABel?
+
+Query returns ACK.
+
+Command format:
+:LA:POD<n>:DISPlay { {1|ON} | {0|OFF} }
+:LA:POD<n>:DISPlay?
+
+Functional description:
+This command is used to turn on/off the specified default channel group or query the status of the
+specified default channel group.
+<n>: integer number 1~2, 1 represents (D0-D7) and 2 represents (D8-D15).
+
+Return format:
+Query returns 1 or 0.
+
+For example:
+:LA:POD1:DISPlay ON
+
+Turn on POD1 (D0 -D7).
+
+:LA:POD1:DISPlay?
+
+Query returns 1.
+
+Command format:
+:LA:POD<n>:THReshold {<threshold>|TTL|ECL|PECL|CLDS|0V|5.0V|3.3V|2.5V|1.8V}
+:LA:POD<n>:THReshold?
+
+Functional description:
+This command is used to set or query the threshold of the specified default channel group. The default unit
+is V.
+<n>: integer number 1~2, 1 represents (D0-D7) and 2 represents (D8-D15).
+<threshold>: real model, -20.0V to +20.0V.
+
+Return format:
+Query returns the threshold of the specified default channel group in scientific notation.
+
+For example:
+:LA:POD1:THReshold 1.4
+
+Set the threshold of POD1 (D0-D7) to 1.4 V.
+
+:LA:POD1:THReshold?
+
+Query returns 1.400000E0.
+
+Command format:
+:LA:SIZe {SMALl|LARGe|MEDium}
+:LA:SIZe?
+
+Functional description:
+This command is used to set or query the display size of the opened channel waveform on the screen.
+
+Return format:
+Query returns SMALl, LARGe or MEDium.
+
+For example:
+:LA:SIZE SMALl
+
+Set the waveform display size to small.
+
+:LA:SIZE?
+
+Query returns SMALl.
+
+Command format:
+:LA:TCALibrate <tcal>
+:LA:TCALibrate?
+
+Functional description:
+This command is used to set or query the delay calibrating time of the digital channel. The default unit is
+s.
+<tcal>: real model, -100ns to 100ns.
+Transmission delay of probe cable may cause greater error (zero offset)
+
+when use the oscilloscope to
+
+operating autual measuring. Zero offset is defined as the offset of the intersection of the waveform and
+the threshold level line with respect to the trigger position. User can set a delay time to calibrate the zero
+offset of the corresponding channel.
+Return format:
+Query returns the delay calibrating time in scientific notation.
+
+For example:
+:LA:TCALibrate 20ns
+
+Set delay calibrating time to 20ns.
+
+:LA:TCALibrate?
+
+Query returns 2.000000E-8.
+
+Command format:
+:LA:DELete {GROup1|GROup2|GROup3|GROup4}
+:LA:DELete?
+
+Functional description:
+Cancel any one of group setting of 16 digital channels or cancel any one of group setting of GROup1-GROup4.
+This command can only cancel the group setting operation for digital channels or custom channel groups
+that have been grouped.
+
+Return format:
+Query returns {GROup1|GROup2|GROup3|GROup4}.
+
+For example:
+
+:LA:DELete GROup1
+
+Cancel the channel setting of GROup1.
+
+:LA:DELete?
+
+Query returns GROup1.
+
+Command format:
+:LA:GROup<n>:DISPlay
+
+{ {1|ON} | {0|OFF} }
+
+:LA:GROup<n>:DISPlay?
+Functional description:
+
+This command is used to turn on/off the specified digital channel.
+<n>: integer number 1~4, it respectively represents GROup1, GROup2, GROup3 and GROup4.
+Return format:
+
+Query returns 1 or 0.
+For example:
+
+:LA:GROup1:DISPlay ON
+
+Turn on GROup1.
+
+:LA:GROup1:DISPlay?
+
+Query returns 1.
+
+Command format:
+:LA:GROup<n>:APPend <digital0>[, digital1~digital15]
+Functional description:
+
+This command is used to add channel for the specified custom group.
+<n>: integer number 1~4, it respectively represents GROup1, GROup2, GROup3 and GROup4.
+<digital>: it represents {D0|D1|D2|D3|D4|D5|D6|D7|D8|D9|D10|D11|D12|D13|D14|D15}.
+For example:
+
+:LA:GROup1:APPend D0,D3
+
+Add channel D0 and D3 for GROup1.
+
+LA Bus
+This command is used to set LA bus data and parallel decoding. It can only valid if the oscilloscope has this
+instruction.
+
+Command format:
+:LA:BUS<n>:DISPlay { {1|ON} | {0|OFF} }
+:LA:BUS<n>:DISPlay?
+Functional description:
+This command is used to turn on/off LA bus status.
+<n>: integer data {1|2}, it respectively represents bus 1~2.
+
+Return format:
+Query returns 1 or 0, it respectively represents ON or OFF.
+For example:
+
+:LA:BUS1:DISPlay ON
+Turn on LA bus 1 decoding status to display decoding waveform.
+
+:LA:BUS1:DISPlay?
+
+Query returns 1.
+
+Command format:
+:LA:BUS<n>:BASE {ASCII | BINary | HEX | DEC| WAV}
+:LA:BUS<n>:BASE?
+Functional description:
+This command is used to set LA bus display format of the oscilloscope.
+<n>: integer data {1|2}, it respectively represents bus 1~2.
+
+Return format:
+Query returns
+
+{ASCII | BINary | HEX | DEC | WAV }.
+
+For example:
+
+:LA:BUS1:BASE BIN
+Set LA bus 1 decoding display in binary format.
+
+:LA:BUS1:BASE?
+
+Query returns BINary.
+
+Command format:
+:LA:BUS<n>:EVENt { {1|ON} | {0|OFF} }
+:LA:BUS<n>:EVENt?
+Functional description:
+This command is used to turn on/off LA bus event list.
+<n>: integer data {1|2}, it respectively represents bus 1~2.
+
+Return format:
+Query returns 1 or 0, it respectively represents ON or OFF.
+
+For example:
+
+:LA:BUS1:EVENt ON
+
+Turn on LA bus 1 event list.
+
+:LA:BUS1:EVENt?
+
+Query returns 1.
+
+Command format:
+:LA:BUS<n>:DATA?
+Functional description:
+This command is used to read LA decoding event list data of the oscilloscope.
+
+Return format:
+Query returns LA decoding event list data, returned data is comform with This command is used to
+
+configure the system setting data. <setup_data> is conform to the Appendix 2:IEEE 488.2 binary data
+format.
+For example:
+
+:LA:BUS1:DATA? Query returns parallel decoding event list of data bus 1:
+#9000000089PAR,
+ID,BUS1DATA,
+0,0xFF
+1,0xFE
+2,0xF3
+3,0xF5
+4,0xF6
+PAR present parallel decoding, the event table data in CSV format followed behind. The specified format of
+the event table data is automatically adapted by different devices. The data are separated by commas and
+will automatically line wrap according to the decoding list. Data value is relate to the setting system.
+
+Command format:
+:LA:BUS<n>:SLOPe {POSitive|NEGative}
+:LA:BUS<n>:SLOPe?
+Functional description:
+This command is used to set edge type of clock channel when the oscilloscope's LA bus sampling the data
+channel.
+<n>: integer data {1|2}, it respectively represents bus 1~2.
+
+Return format:
+Query returns {POSitive|NEGative}.
+
+For example:
+
+:LA:BUS1:SLOPe POSitive
+
+Set LA bus 1 clock source edge to rising edge.
+
+:LA:BUS1:SLOPe?
+
+Query returns POSitive.
+
+Command format:
+:LA:BUS<n>:CLK {<Dx> | CHANnel1 | CHANnel2 | OFF}
+:LA:BUS<n>:CLK?
+Functional description:
+This command is used to set LA bus clock source of the oscilloscope.
+<n>: integer data {1|2}, it respectively represents bus 1~2.
+<Dx>:{D0|D1|D2|D3|D4|D5|D6|D7|D8|D9|D10|D11|D12|D13|D14|D15}.
+
+Return format:
+Query returns {<Dx> | CHANnel1 | CHANnel2 | OFF}.
+
+For example:
+
+:LA:BUS1:CLK D0
+
+Set LA bus 1 clock source to D0 channel.
+
+:LA:BUS1:CLK?
+
+Query returns D0.
+Command format:
+:LA:BUS<n>:POLarity {NEGative|POSitive}
+:LA:BUS<n>:POLarity?
+Functional description:
+This command is used to set LA bus bit order of the oscilloscope, that is data polarity.
+<n>: integer data {1|2}, it respectively represents bus 1~2.
+NEGative represents bit order is from high to low; POSitive represents bit order from low to high.
+
+Return format:
+Query returns {NEGative|POSitive}.
+
+For example:
+
+:LA:BUS1:POLarity POSitive
+
+Set LA bus 1 data bit order from low to high.
+
+:LA:BUS1:POLarity?
+
+Query returns POSitive.
+
+Command format:
+:LA:BUS<n>:NREJect { {1|ON} | {0|OFF} }
+:LA:BUS<n>:NREJect?
+Functional description:
+This command is used to turn on/off LA bus parallel decoding noise reject function of the oscilloscope.
+<n>: integer data {1|2}, it respectively represents bus 1~2.
+
+Return format:
+Query returns 1 or 0, it respectively represents ON or OFF.
+
+For example:
+
+:LA:BUS1:NREJect ON
+Turn on LA bus parallel decoding noise reject function.
+
+:LA:BUS1:NREJect?
+
+Query returns 1.
+
+Command format:
+:LA:BUS<n>:NRTime <time>
+:LA:BUS<n>:NRTime?
+Functional description:
+This command is used to set LA bus parallel decoding noise reject time. The default unit is s.
+<n>: integer data {1|2}, it respectively represents bus 1~2.
+
+Return format:
+Query returns noise reject time, unit is s.
+
+For example:
+
+:LA:BUS1:NRTime 50us
+Set set LA bus parallel decoding noise reject time to 50us.
+
+:LA:BUS1:NRTime?
+
+MSO/UPO2000 Series
+
+Query returns 5.000e-005.
+
+Command format:
+:LA:BUS<n>:SOURce <digital0>[, digital1~ digital15, CHANnel1, CHANnel2]
+:LA:BUS<n>:SOURce?
+Functional description:
+This command is used to set the currently selected channel source of LA bus parallel decoding of the
+oscilloscope.
+<n>: integer data {1|2}, it respectively represents bus 1~2.
+<digital>: it represents {D0|D1|D2|D3|D4|D5|D6|D7|D8|D9|D10|D11|D12|D13|D14|D15}.
+
+Return format:
+Query returns the currently selected channel source.
+
+For example:
+
+:LA:BUS1:SOURce D0,D3,CHANnel1
+LA bus 1 channel source selects D0, D3 and channel 1.
+
+:LA:BUS1:SOURce?
+
+Query returns D0,D3,CHANnel1.
