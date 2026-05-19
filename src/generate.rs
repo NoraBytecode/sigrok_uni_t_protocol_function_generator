@@ -93,7 +93,14 @@ pub fn generate_c_impl(commands: Vec<Command>) {
             out_c.write("\n\n");
 
             write_documentation(&mut out_h, &description, &return_format, &example, &params);
-            write_function_head(&mut out_h, &func_name, &command, &params, &return_format, true);
+            write_function_head(
+                &mut out_h,
+                &func_name,
+                &command,
+                &params,
+                &return_format,
+                true,
+            );
             out_h.write(";\n\n");
         }
         if let Some(command) = get {
@@ -105,7 +112,14 @@ pub fn generate_c_impl(commands: Vec<Command>) {
             out_c.write("\n\n");
 
             write_documentation(&mut out_h, &description, &return_format, &example, &params);
-            write_function_head(&mut out_h, &func_name, &command, &params, &return_format, true);
+            write_function_head(
+                &mut out_h,
+                &func_name,
+                &command,
+                &params,
+                &return_format,
+                true,
+            );
             out_h.write(";\n\n");
         }
     }
@@ -128,7 +142,13 @@ pub fn write_documentation(
     out.write_doc("\n");
 
     out.write_doc("@param sdi sigrok device instance\n".to_string());
+    if let Some(channel) = params.get("channel") {
+        out.write_doc(format!("@param channel {channel}\n"));
+    }
     for (key, val) in params {
+        if key == "channel" {
+            continue;
+        }
         out.write_doc(format!("@param {key} {val}\n"));
     }
     if !params.is_empty() {
@@ -167,28 +187,30 @@ fn write_function_body(
             }
         }
         out.write("\"");
+        if params.contains_key("channel") {
+            out.write(", channel + 1");
+        }
         for (key, _) in params {
+            if key == "channel" { continue }
             out.write(", ");
-            if key == "channel" {
-                out.write(key);
-
-                out.write(" + 1");
-            } else {
-                out.write(key);
-            }
+            out.write(key);
         }
         out.write(");\n");
     } else {
         out.write_indented(format!(r#"cmd = "{command}";"#));
         out.write("\n");
     }
-    out.write_indented("if (sr_scpi_get_string(sdi->conn, cmd, &output) != SR_OK)\n");
+    // TODO: replace get_string with a no-return variant when there is no return documented
+    out.write_indented("if (sr_scpi_get_string(sdi->conn, cmd, &output) != SR_OK) {\n");
+    if !params.is_empty() {
+        out.write_double_indented("g_free(cmd);\n");
+    }
     if return_format.is_some() {
         out.write_double_indented("return NULL;\n");
     } else {
         out.write_double_indented("return SR_ERR;\n");
     }
-    out.write("\n");
+    out.write_indented("}\n");
 
     if !params.is_empty() {
         out.write_indented("g_free(cmd);\n");
@@ -211,22 +233,22 @@ fn write_function_head(
 ) -> String {
     let command = command.replace("<n>", "%d");
     if return_format.is_some() {
-        out.write("char *");
+        out.write("char* ");
     } else {
         out.write("int ");
     }
     out.write(func_name);
     out.write("(const struct sr_dev_inst* sdi");
-    for (key, _) in params {
-        if key == "channel" {
-            if is_header {
-                out.write(", int ");
-            }else{
-                out.write(", const int ");
-            }
+    if params.contains_key("channel") {
+        if is_header {
+            out.write(", uint8_t channel");
         } else {
-            out.write(", const char *");
+            out.write(", const uint8_t channel");
         }
+    }
+    for (key, _) in params {
+        if key == "channel" { continue }
+        out.write(", const char *");
         out.write(key);
     }
     out.write(")");
@@ -336,11 +358,11 @@ impl MyFile {
         self.0.write_all(format!(" * {string}").as_bytes()).unwrap();
     }
     fn write_indented(&mut self, string: impl Display) {
-        self.0.write_all(format!("\t{string}").as_bytes()).unwrap();
+        self.0.write_all(format!("    {string}").as_bytes()).unwrap();
     }
     fn write_double_indented(&mut self, string: impl Display) {
         self.0
-            .write_all(format!("\t\t{string}").as_bytes())
+            .write_all(format!("        {string}").as_bytes())
             .unwrap();
     }
 }
