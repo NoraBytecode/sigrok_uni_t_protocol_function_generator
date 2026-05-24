@@ -141,30 +141,68 @@ pub fn write_documentation(
     }
     out.write_doc("\n");
 
-    out.write_doc("@param sdi sigrok device instance\n".to_string());
+    out.write_doc("@param[in] sdi sigrok device instance\n".to_string());
     if let Some(channel) = params.get("channel") {
-        out.write_doc(format!("@param channel {channel}\n"));
+        out.write_doc(format!("@param[in] channel {channel}\n"));
     }
     for (key, val) in params {
         if key == "channel" {
             continue;
         }
-        out.write_doc(format!("@param {key} {val}\n"));
+        out.write_doc(format!("@param[in] {key} {val}\n"));
     }
-    if !params.is_empty() {
+    if let Some(return_format) = return_format {
+        write_return_format(&mut out, return_format);
+    }
+    if !params.is_empty() && return_format.is_none() {
         out.write_doc("\n");
     }
 
-    if let Some(return_format) = return_format {
-        write_return_format(&mut out, return_format);
-    } else {
-        out.write_doc("@return SR_OK on success, SR_ERR on failure.\n");
-        out.write_doc("\n");
-    }
+    out.write_doc(
+        "@return SR_OK on success, SR_ERR on failure. (see sr_error_code in libsigrok.h)\n",
+    );
+    out.write_doc("\n");
     if let Some(example) = example {
         write_example(&mut out, example);
     }
+    out.write_doc("\n");
+    out.write_doc("Notice:\n");
+    out.write_doc("Callers must free the allocated memory regardless of the routine's return code.\n");
+    out.write_doc("See @ref g_free().\n");
     out.write(" */\n");
+}
+
+fn write_function_head(
+    out: &mut MyFile,
+    func_name: &String,
+    command: &String,
+    params: &HashMap<String, String>,
+    return_format: &Option<String>,
+    is_header: bool,
+) -> String {
+    let command = command.replace("<n>", "%d");
+    out.write("int ");
+    out.write(func_name);
+    out.write("(const struct sr_dev_inst* sdi");
+    if params.contains_key("channel") {
+        if is_header {
+            out.write(", uint8_t channel");
+        } else {
+            out.write(", const uint8_t channel");
+        }
+    }
+    for (key, _) in params {
+        if key == "channel" {
+            continue;
+        }
+        out.write(", const char *");
+        out.write(key);
+    }
+    if return_format.is_some() {
+        out.write(", char** output");
+    }
+    out.write(")");
+    command.split_whitespace().next().unwrap().to_owned()
 }
 
 fn write_function_body(
@@ -177,7 +215,10 @@ fn write_function_body(
     let command = write_function_head(out, func_name, command, params, return_format, false);
     out.write(" {\n");
     out.write_indented("char *cmd;\n");
-    out.write_indented("char *output;\n");
+    out.write_indented("int ret;\n");
+    if return_format.is_none() {
+        out.write_indented("char* output;\n");
+    }
     out.write("\n");
     if !params.is_empty() {
         out.write_indented(format!("cmd = g_strdup_printf(\"{command}"));
@@ -191,7 +232,9 @@ fn write_function_body(
             out.write(", channel + 1");
         }
         for (key, _) in params {
-            if key == "channel" { continue }
+            if key == "channel" {
+                continue;
+            }
             out.write(", ");
             out.write(key);
         }
@@ -200,59 +243,25 @@ fn write_function_body(
         out.write_indented(format!(r#"cmd = "{command}";"#));
         out.write("\n");
     }
-    // TODO: replace get_string with a no-return variant when there is no return documented
-    out.write_indented("if (sr_scpi_get_string(sdi->conn, cmd, &output) != SR_OK) {\n");
+    if return_format.is_some() {
+        out.write_indented("if ((ret = sr_scpi_get_string(sdi->conn, cmd, output)) != SR_OK) {\n");
+    } else {
+        out.write_indented("if ((ret = sr_scpi_get_string(sdi->conn, cmd, &output)) != SR_OK) {\n");
+    }
     if !params.is_empty() {
         out.write_double_indented("g_free(cmd);\n");
     }
-    if return_format.is_some() {
-        out.write_double_indented("return NULL;\n");
-    } else {
-        out.write_double_indented("return SR_ERR;\n");
-    }
+    out.write_double_indented("return ret;\n");
     out.write_indented("}\n");
 
     if !params.is_empty() {
         out.write_indented("g_free(cmd);\n");
     }
-    if return_format.is_some() {
-        out.write_indented("return output;\n");
-    } else {
-        out.write_indented("return SR_OK;\n");
+    if return_format.is_none() {
+        out.write_indented("g_free(output);\n");
     }
+    out.write_indented("return SR_OK;\n");
     out.write("}\n");
-}
-
-fn write_function_head(
-    out: &mut MyFile,
-    func_name: &String,
-    command: &String,
-    params: &HashMap<String, String>,
-    return_format: &Option<String>,
-    is_header: bool,
-) -> String {
-    let command = command.replace("<n>", "%d");
-    if return_format.is_some() {
-        out.write("char* ");
-    } else {
-        out.write("int ");
-    }
-    out.write(func_name);
-    out.write("(const struct sr_dev_inst* sdi");
-    if params.contains_key("channel") {
-        if is_header {
-            out.write(", uint8_t channel");
-        } else {
-            out.write(", const uint8_t channel");
-        }
-    }
-    for (key, _) in params {
-        if key == "channel" { continue }
-        out.write(", const char *");
-        out.write(key);
-    }
-    out.write(")");
-    command.split_whitespace().next().unwrap().to_owned()
 }
 
 pub fn parse_func_name(command: &str) -> (String, HashMap<String, String>) {
@@ -336,13 +345,17 @@ fn write_return_format(out: &mut MyFile, return_format: &str) {
     let mut lines = return_format.trim().lines();
     if let Some(line) = lines.next() {
         out.write_doc(format!(
-            "@return {}",
+            "@param[out] output {}",
             line.trim().trim_start_matches("Query returns ")
         ));
     }
     while let Some(line) = lines.next() {
+        let trim = line.trim();
+        if trim.is_empty() {
+            continue;
+        }
         out.write(" ");
-        out.write(line.trim().trim_start_matches("Query returns "));
+        out.write(trim.trim_start_matches("Query returns "));
     }
     out.write("\n");
     out.write_doc("\n");
@@ -358,7 +371,9 @@ impl MyFile {
         self.0.write_all(format!(" * {string}").as_bytes()).unwrap();
     }
     fn write_indented(&mut self, string: impl Display) {
-        self.0.write_all(format!("    {string}").as_bytes()).unwrap();
+        self.0
+            .write_all(format!("    {string}").as_bytes())
+            .unwrap();
     }
     fn write_double_indented(&mut self, string: impl Display) {
         self.0
